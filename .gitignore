@@ -8,3 +8,6 @@
 /test_polar.txt
 *.asv
 *.m~
+
+/Results_620g_*/
+/Results_620g_*.zip
