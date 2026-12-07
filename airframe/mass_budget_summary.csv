@@ -1,0 +1,12 @@
+Item,Mass_g,Basis
+Motors_ESC_battery,316,Nominal and estimated
+Main_spar,34.452,CAD volume assumed density
+Duct_pair,66.474,CAD volume assumed density
+Other_structure,39.596,CAD volume assumed density
+Propeller_pair,38.4,Provisional
+Avionics_wiring_fasteners,42,Allowance
+Empty_aircraft,536.92,Calculated
+Payload,200,Task
+Aircraft_loaded,736.92,Calculated
+Test_guide,120,Conservative additional moving mass
+Equivalent_total,856.92,Calculated

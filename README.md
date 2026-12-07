@@ -1,3 +1,11 @@
+# 机架设计分支｜feature/airframe-design
+
+本分支新增 [机身与机架 PDR V1](airframe/README.md)，含课程约束核对、结构布局、质量重心、初步受力和可生成 Inventor STEP 的 Python 脚本。先阅读机架设计说明。
+
+![初始布局](airframe/layout.svg)
+
+---
+
 # ProjectWeek｜双涵道无人机螺旋桨设计与优化
 
 本项目面向双涵道垂直起降飞行器，使用 MATLAB、XFOIL 和叶素动量理论（Blade Element Momentum Theory, BEMT）研究现有电机、电调、电池条件下的螺旋桨几何设计及悬停性能。
