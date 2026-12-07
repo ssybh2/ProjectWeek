@@ -1,0 +1,9 @@
+NO CANDIDATE PASSES BOTH SCREENS
+Evaluated 150 geometries; 0 passed both screens (not flight validation).
+Selected candidate 7: SD7037 / 2 blades
+Nominal voltage 11.10 V; assumed duct ratio 1.25; provisional continuous screen 10.0 A; short 20.0 A
+Hover target 9.8066 N: 9.8078 N at 8745 RPM; 145.90 W; 13.14 A bus, 13.27 A equiv motor, duty 0.9509; valid=1 reached=1 pass=0
+Peak target 12.2583 N: 12.2701 N at 9764 RPM; 203.25 W; 18.31 A bus, 16.30 A equiv motor, duty 1.0782; valid=1 reached=1 pass=0
+Target acceptance: target <= computed thrust <= 1.003 * target. Geometry bounds are preliminary study limits.
+Local search; no global optimum guarantee. XFOIL, motor, duct and thermal/structural assumptions unvalidated. CAD study only.
+NaN mass means no valid sample meeting that screen; NOT zero thrust. Sample maxima are not certified limits.

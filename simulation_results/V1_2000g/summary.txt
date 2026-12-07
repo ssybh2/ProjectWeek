@@ -1,0 +1,7 @@
+NO CANDIDATE PASSES BOTH SCREENS
+Polar: NACA4412 (SYNTHETIC_DEMO_NOT_XFOIL)
+Duct ratio: 1.25 (assumed)
+Voltage: 11.10 V (assumed loaded bus)
+Hover: 9.807/9.807 N, 8628 rpm, 151.53 W, 13.65 A bus, 13.85 A motor eq, duty 0.947, model valid=1
+Peak: 12.261/12.258 N, 9646 rpm, 212.16 W, 19.11 A bus, 17.06 A motor eq, duty 1.076, model valid=1
+No thermal or structural verification. Geometry is for CAD study ONLY, not fabrication or flight.

@@ -414,3 +414,13 @@ Run_Design_V4('full')
 | `pareto.png`、`geometry.png`、`performance.png`、`voltage_mass.png`、`blade_3d.png` | 自动生成的图形（绘图成功时） |
 
 结果 ZIP 默认只包含本次结果。如需完整复现和审查，还应单独保留原始 XFOIL 文件、运行日志、配置及代码版本。
+
+## 9. 仿真结果归档与可视化
+
+[查看五个阶段的仿真数据索引](simulation_results/README.md)。当前精选归档包括阶段结论、桨叶控制点、最新 128 叶素筛选、数值收敛、涵道与电压敏感性、极线覆盖和桨叶数量对比。图片为基于导出 CSV 重绘的 SVG，原始 MATLAB PNG 尚未在此次精选提交中同步。
+
+![Candidate 122 几何](simulation_results/figures/620g_blade_geometry.svg)
+
+![低电压质量筛选](simulation_results/figures/voltage_mass_comparison.svg)
+
+![二、三、四叶桨粗筛对比](simulation_results/figures/blade_count_comparison.svg)
