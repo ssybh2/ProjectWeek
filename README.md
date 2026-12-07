@@ -1,55 +1,358 @@
-# ProjectWeek — Twin Ducted Propeller Design V4
+# ProjectWeek｜双涵道无人机螺旋桨设计与优化
 
-MATLAB numerical research tool for the 2 kg, 230 mm, twin-duct aircraft. V4 extends the V3 study with reproducible randomized search, Pareto selection, simultaneous chord/twist mutation, motor-voltage/current envelope screening, 10.5 V low-voltage screening, and 32/64/128-annulus checks.
+本项目面向双涵道垂直起降飞行器，使用 MATLAB、XFOIL 和叶素动量理论（Blade Element Momentum Theory, BEMT）研究现有电机、电调、电池条件下的螺旋桨几何设计及悬停性能。
 
-## Existing project (Windows)
+**当前阶段（2026-12-07）：620 g 整机、200 g 任务载荷、120 s 悬停的数值可行性筛选已通过。当前原型气动设计基准为 SD7037 二叶桨（Candidate 122），尚未进行实物验证。**
 
-Copy/pull the two V4 MATLAB files into the existing MATLAB project directory, beside Design_Config.m and Airfoil_Data. V4 does not replace V1–V3. The repository intentionally does not include the user's local XFOIL data, executable, config paths or results.
+## 1. 任务需求与设计思路
 
-From MATLAB, with the project directory as Current Folder:
+本设计的目的不是在不考虑整机质量和能耗的情况下追求最大静推力，而是在固定动力套装下，保证飞行器携带 200 g 砝码完成至少 2 min 悬停，同时保留推力控制余量，并尽量降低悬停电功率。
 
-```matlab
-Run_Design_V4('quick')
-Run_Design_V4('full')
+### 1.1 质量预算
+
+| 部件 | 数量 | 标称质量 |
+|---|---:|---:|
+| SunnySky A2212 KV980 II 电机 | 2 | 112 g（按 56 g/个估计） |
+| Hobbywing 20 A ESC | 2 | 38 g |
+| 3S 2200 mAh 30C 电池 | 1 | 166 g |
+| 机架、桨叶及其他未分配的空机质量 | — | 104 g（预算） |
+| 空机质量目标 | — | 420 g |
+| 砝码载荷 | — | 200 g |
+| **整机起飞质量目标** | — | **620 g** |
+
+420 g 是包括基础动力系统在内的空机质量假设，并非实测称重结果。104 g 的剩余预算还需要核实能否容纳涵道、飞控、接收机、安装件、额外线材等所有未计入的部件；如果实际质量增加，必须按新的起飞质量重新计算。电池标注质量公差为 ±15 g，电机质量也应以实物称量为准。
+
+### 1.2 设计输入与约束
+
+| 参数 | 数值 | 说明 |
+|---|---:|---|
+| 旋翼数量 | 2 | 两个涵道，各一个旋翼 |
+| 螺旋桨直径 | 230 mm | 当前设计约束 |
+| 有效桨根半径 | 20 mm | 气动建模假设 |
+| 悬停时间 | 120 s | 任务要求 |
+| 目标推重比 | 1.25 | 自定的短时控制余量设计标准 |
+| 电池 | 3S，2200 mAh | 标称 11.1 V |
+| 低电压设计工况 | 10.5 V | 假设的负载电压，不是实测放电曲线 |
+| 电压敏感性范围 | 9.9–12.6 V | 不代表电池使用或放电安全建议 |
+| 电机 KV | 980 RPM/V | 电机模型输入 |
+| 电机等效电阻 | 0.123 Ω | 简化模型输入 |
+| 空载电流 | 0.7 A | 简化模型输入 |
+| ESC 效率 | 0.96 | 假设 |
+| 持续电流筛选阈值 | 10 A | 暂定阈值，非已验证热额定值 |
+| 短时电流筛选阈值 | 20 A | 不可视为持续 120 s 的额定电流 |
+| 涵道总推力/转子推力比 | 1.25 | 假设，待 CFD 与实验校准 |
+| 电池可用容量比例 | 80% | 预留 20% 标称容量 |
+| 整机辅助设备功率 | 5 W | 假设，不含于单电机功率 |
+
+原配 ESC 支持 2–3S，不通过直接换用 4S 或任意放宽电流限制使仿真通过。
+
+## 2. 为什么由 2000 g 改为 620 g？
+
+最初按 2000 g 整机设计，每个涵道需要产生约 1000 gf 悬停推力。经过 V1–V4 的计算，发现现有电机在这一工况下接近供电电压上限，同时超过暂定持续电流筛选阈值。此时继续微调翼型和几何，难以弥补整机动力余量不足。
+
+对于两个相同直径的旋翼，桨盘总面积为：
+
+$$
+A=2\pi(D/2)^2
+$$
+
+开放旋翼理想悬停动量理论给出：
+
+$$
+P_{\mathrm{ideal}}=\frac{(mg)^{3/2}}{\sqrt{2\rho A}}
+$$
+
+在直径和空气密度固定的情况下，理想诱导功率随质量的 1.5 次方增长。该公式用于说明减重的物理意义，不等同于实际涵道电功率模型。
+
+将整机目标从 2000 g 降至 620 g，质量降低 69%，使单涵道悬停需求从 9.80665 N 降至 3.04006 N。在保留现有动力套装的情况下，减重比盲目增加桨叶优化迭代次数更有工程价值。
+
+### 2.1 单涵道推力要求
+
+$$
+T_h=\frac{mg}{2}=\frac{0.620\times9.80665}{2}=3.04006\ \mathrm{N}
+$$
+
+$$
+T_p=1.25T_h=3.80008\ \mathrm{N}
+$$
+
+即每个涵道应持续提供约 310 gf 悬停推力，并具备至少 387.5 gf 的短时推力能力。两个涵道的目标最大推力合计为 775 gf。
+
+## 3. 设计方法与桨叶选择标准
+
+### 3.1 翼型气动数据库（XFOIL）
+
+选择 NACA4412、E387 和 SD7037 三种候选翼型，不预先指定唯一最优翼型。
+
+- 计算雷诺数：20,000、30,000、50,000、100,000、150,000、200,000、300,000。
+- 计划迎角扫描范围：−8° 至 15°，步长 0.5°。
+- 使用 XFOIL 6.99 的黏性气动结果，得到升力系数 CL、阻力系数 CD。
+- 低转速、小弦长会导致较低的局部雷诺数，因此扩展 Re=20000 的数据对于轻载悬停尤其重要。
+- 不接受超出气动数据库或跨越过大迎角缺口的最终工作点。XFOIL 未收敛数据不能作为有效气动输入。
+
+翼型比较不能只看最大 CL/CD。不同径向位置的相对速度、雷诺数和迎角不同，最终应根据整个旋翼的推力、负载转矩及电机输入功率进行选择。
+
+### 3.2 BEMT 桨叶气动模型
+
+将桨叶沿半径划分为多个叶素，局部弦长为 c(r)、安装角为 β(r)，根据旋转速度和轴向/切向诱导流求解入流角 φ、相对速度 W，并计算局部迎角及雷诺数：
+
+$$
+\alpha=\beta-\phi,\qquad Re=\frac{\rho Wc}{\mu}
+$$
+
+对各叶素插值获得 CL、CD，再积分得到转子推力和负载转矩。模型包括近似桨根/桨尖损失、旋流和涵道动量关系。涵道总推力按简化关系处理：
+
+$$
+T_{\mathrm{total}}=k_D T_{\mathrm{rotor}}
+$$
+
+kD=1.25 不是实测值。当前代码没有解析涵道唇口压力、桨尖泄漏、流动分离等三维流动，不能替代完整涵道 CFD。
+
+### 3.3 电机与供电匹配
+
+不能仅凭气动模型计算的推力判断飞行器是否可飞。必须检查电机是否能达到该负载转速。
+
+简化电机模型：
+
+$$
+K_t=\frac{60}{2\pi K_V},\qquad I_m=\frac{Q}{K_t}+I_0
+$$
+
+$$
+V_m=\frac{n}{K_V}+I_mR_m
+$$
+
+$$
+P_e=\frac{V_m I_m}{\eta_{ESC}},\qquad I_{bus}=\frac{P_e}{V_{bus}}
+$$
+
+其中 n 为 RPM，Q 为桨叶负载转矩。分别检查等效电机电流和母线电流，而不是混用两者。只有气动有效且所需电压、电流满足限制的转速点，才被计入电气可达区间。模型尚未由实测电机转矩、转速、电压及温升标定。
+
+### 3.4 几何参数化及优化
+
+- 候选桨叶数：2、3、4。
+- 6 个径向弦长控制点及 6 个安装角控制点，使用 PCHIP 插值构造光滑分布。
+- 初始模板覆盖不同弦长缩放、设计转速和设计迎角，结合随机搜索、联合扰动和重组。
+- 设计转速仅是初始几何生成参数，不是实际悬停转速。
+- 几何筛选考虑弦长、安装角、局部实度及径向变化率；未进行结构强度认证。
+
+620 g 任务的排序策略优先惩罚悬停点缺失、质量或推力余量不足，然后降低 10.5 V 工况的单电机悬停电功率。Pareto 集另外保留额定/低电压综合质量、低电压短时推力与功耗之间的权衡。
+
+### 3.5 最终方案的接受标准
+
+| 标准 | 要求 |
+|---|---|
+| 悬停推力 | 每涵道达到 3.04006 N；数值目标允许 0 至 +0.3% 偏差 |
+| 短时推力余量 | 至少 1.25 倍整机重量对应推力 |
+| 电气可达 | 所需电机电压不超过假设负载电压 |
+| 持续电流 | 电机等效电流及母线电流均不超过 10 A 暂定阈值 |
+| 短时电流 | 两种电流均不超过 20 A 筛选阈值 |
+| 120 s 电量 | 双电机及辅助设备消耗不超过 1760 mAh |
+| 低电压 | 11.1 V 和 10.5 V 均满足任务筛选 |
+| 气动有效性 | 雷诺数、迎角插值范围、求解残差、叶素力方向均符合代码判据 |
+| 数值分辨率 | 入围方案采用 64、128 叶素复核；当前任务方案的相关指标相对差异小于 3% |
+
+这里的持续/短时上限来自有效转速采样包络，不能证明所有中间转速连续可达，也不是经过认证的硬件极限。随机有限搜索不保证全局最优。
+
+## 4. 设计迭代过程与经验
+
+| 阶段 | 设计工况 | 方法和发现 | 结论 |
+|---|---|---|---|
+| V1 | 2000 g | 人工演示翼型数据、81 组几何模板；NACA4412 三叶桨预测悬停 151.53 W/电机 | 不通过，演示模型不可用于实物定型 |
+| V2 | 2000 g | 引入 XFOIL 数据、243 组模板；SD7037 二叶桨预测悬停 145.90 W/电机 | 持续电流与峰值电压超限 |
+| V3 | 2000 g | 12 个独立几何控制变量、150 组方案、局部搜索 | 原初始几何仍排名第一，未取得显著改善 |
+| V4 | 2000 g | Pareto 搜索、电气可达转速包络、扩展至 Re=20000、32/64/128 叶素检查 | 153 组，未通过整机要求；选中桨叶在 10.5 V 的综合质量筛选上限为 1.443 kg |
+| 620 g 任务版 | 620 g、120 s | 重新优化轻载几何，将任务耗电、低电压悬停和推力余量纳入筛选 | 首次通过任务数值筛选；SD7037 二叶桨 Candidate 122 |
+
+2000 g 的 V4 桨叶在约 9318 RPM 才能达到悬停推力，预测单电机输入功率 144.46 W、电压需求约为 11.1 V 的 99.56%。减重之后重新优化，解决了主要工况不匹配问题，而不是通过放宽动力限制获得通过。
+
+## 5. 当前最新仿真结果（2026-12-07）
+
+数据来源：本地 MATLAB 导出的 `Results_620g_20261207_170703_445.zip`。本文数值来自该结果包的 `summary.txt`、`candidate_rankings.csv`、`finalists_128.csv`、`performance_map.csv`、`search_state.mat` 及敏感性、几何、网格检查 CSV。原始结果包和本地 XFOIL 数据未上传公开仓库。
+
+程序输出：
+
+```text
+ROBUST NUMERICAL SCREEN PASS ONLY
+Candidate 122: SD7037, 2 blades
+Evaluated 163, refined 5 at 64, 3 at 128 sections
+Nominal combined mass 1.479 kg; low-voltage combined mass 1.479 kg at 10.50 V
+Nominal hover power 29.138 W at 5207 RPM
+120 s battery consumption 200.9 mAh at 10.50 V
 ```
 
-Quick mode is a smaller search and still checks finalist meshes; full mode uses more randomized candidates and generations. The default is full. No extra MATLAB toolbox is intended; MATLAB R2019b or later recommended. Native MATLAB execution has not been verified in the authoring environment. Use quick mode first.
+### 5.1 为什么选 Candidate 122？
 
-Optional low-Re extension (uses existing XFOIL 6.99 path from Design_Config.m; does not rerun the six existing Reynolds numbers):
+163 组已评价几何中，60 组通过额定与低电压任务筛选，21 组属于粗筛 Pareto 集。5 组进入 64 叶素复核，3 组进入 128 叶素复核，最终 2 组通过任务筛选。本结果仅包含第一代联合搜索，符合 quick 模式的搜索规模，不能表述为 full 模式已完成。
 
-```matlab
-Extend_XFOIL_V4
-Run_Design_V4('full')
+| 128 叶素复核方案 | 11.1 V 综合质量 | 10.5 V 综合质量 | 单电机悬停功率 | 任务筛选 |
+|---|---:|---:|---:|---|
+| **122** | 1.479 kg | 1.479 kg | **29.138 W** | 通过 |
+| 126 | 1.549 kg | 1.417 kg | 29.433 W | 通过 |
+| 119 | 1.427 kg | 1.427 kg | NaN | 未通过 |
+
+Candidate 119 在 32 叶素粗筛时功耗约 28.66 W，但 128 叶素复核未找到满足代码判据的近目标持续悬停点。因此不能选择其粗筛功耗作为最终结果。Candidate 126 额定电压质量上限更高，但低电压综合质量和悬停功耗不如 Candidate 122。当前选择依据是精细筛选的任务可行性与悬停功耗，不是追求最大推力。
+
+### 5.2 桨叶几何
+
+| 参数 | Candidate 122 |
+|---|---:|
+| 翼型 | SD7037 |
+| 桨叶数 | 2 |
+| 直径 | 230 mm |
+| 有效桨叶半径范围 | 20–115 mm |
+| 弦长缩放系数 | 1.5 |
+| 几何设计转速 | 6500 RPM |
+| 几何设计迎角 | 4.5° |
+| 最大导出截面弦长 | 41.982 mm（r=50 mm） |
+| 桨尖弦长 | 14 mm |
+
+最终选中方案来自轻载模板，并非随机变异得到的全局最优解。根据 `search_state.mat`，弦长偏移为 [0,0,0,0,0,5] mm，安装角偏移均为零。下表为实际导出的控制点。
+
+| 半径 (mm) | 弦长 (mm) | 安装角 (°) |
+|---:|---:|---:|
+| 20 | 30.000 | 29.002 |
+| 39 | 41.144 | 17.655 |
+| 58 | 41.127 | 13.431 |
+| 77 | 34.416 | 11.251 |
+| 96 | 24.568 | 9.924 |
+| 115 | 14.000 | 9.032 |
+
+较宽的弦长和相对较小的安装角适合探索轻载低转速下的气动表现，并改善局部雷诺数覆盖；但增加弦长也会增加阻力和潜在结构质量，仍需综合验证。
+
+### 5.3 悬停及最大推力性能
+
+128 叶素，假设 kD=1.25，额定负载电压 11.1 V：
+
+| 指标（单涵道/电机） | 620 g 悬停点 | 持续电流筛选边界 |
+|---|---:|---:|
+| 推力 | 3.04099 N（310.1 gf） | 7.25335 N（739.6 gf） |
+| 转速 | 5207 RPM | 7821 RPM |
+| 转矩 | 0.03940 N·m | 0.09012 N·m |
+| 电输入功率 | 29.138 W | 95.381 W |
+| 电机等效电流 | 4.744 A | 9.948 A |
+| 母线电流 | 2.625 A | 8.593 A |
+| 电压需求/可用电压 | 53.12% | 82.92% |
+
+11.1 V 的短时电气可达最大采样推力为 10.224 N/涵道；10.5 V 为 9.182 N/涵道，均高于任务目标 3.80008 N/涵道。上述最大值是模型的有效采样边界，而非实物推力保证。
+
+与 2000 g V4 对比，单电机预测悬停功耗由 144.46 W 降至 29.14 W，降低约 79.8%；转速由 9318 RPM 降至 5207 RPM。主要原因是整机减重和工况变化，不能归因于桨叶气动效率单独提升。
+
+### 5.4 120 s 电量预算
+
+采用 10.5 V 假设负载电压及总计 5 W 辅助设备负载：
+
+$$
+P_{\mathrm{total}}=2\times29.138+5=63.276\ \mathrm{W}
+$$
+
+$$
+I_{\mathrm{battery}}=\frac{63.276}{10.5}=6.026\ \mathrm{A}
+$$
+
+$$
+C_{120s}=6.026\times\frac{120}{3600}=0.20088\ \mathrm{Ah}
+$$
+
+| 指标 | 预测值 |
+|---|---:|
+| 双电机电功率 | 58.276 W |
+| 整机电功率（含辅助） | 63.276 W |
+| 电池总电流 | 6.026 A |
+| 两分钟消耗 | 200.9 mAh |
+| 标称容量 | 2200 mAh |
+| 80% 可用容量 | 1760 mAh |
+| 占标称容量 | 9.13% |
+| 剩余可用容量 | 1559.1 mAh |
+
+在恒定负载电压、恒定功耗和 80% 标称可用容量假设下，理论续航约 17.5 min。这个数字仅用于说明两分钟任务的预测电量余量，不是实测续航。没有考虑真实电池放电特性、温度、老化、控制扰动及完整机体干扰。
+
+## 6. 质量上限与敏感性分析
+
+### 6.1 电压与质量上限
+
+综合质量的定义为：
+
+$$
+m_{\mathrm{screen}}=\min\left(\frac{2T_{\mathrm{cont}}}{g},\frac{2T_{\mathrm{short}}}{1.25g}\right)
+$$
+
+其中持续推力采样值还受 120 s 电量约束。该质量只是当前桨叶和模型的数值筛选上限；不代表任意较轻质量均具有有效悬停点，更不代表已验证安全起飞质量。
+
+| 负载电压 | 短时推力等效质量 | 综合质量筛选上限 |
+|---:|---:|---:|
+| 12.6 V | 2609 g | 1479 g |
+| 11.7 V | 2288 g | 1479 g |
+| 11.1 V | 2085 g | 1479 g |
+| 10.5 V | 1873 g | 1479 g |
+| 9.9 V | 1689 g | 1351 g |
+
+设计建议：620 g 为目标质量，800 g 可作为结构增重备选计算工况，1000 g 可作为暂定工程质量控制目标。备选质量需要重新求解对应的悬停点并实验验证，不能直接依据上表判定可飞。
+
+### 6.2 涵道增益敏感性
+
+同一几何，64 叶素，10.5 V：
+
+| 假设 kD | 单电机悬停功率 | 两分钟耗电 | 综合质量 |
+|---:|---:|---:|---:|
+| 1.00 | 31.53 W | 216.06 mAh | 1361 g |
+| 1.25 | 29.16 W | 200.99 mAh | 1480 g |
+| 1.50 | 27.56 W | 190.83 mAh | 1501 g |
+| 2.00 | 25.79 W | 179.63 mAh | 1433 g |
+
+即使在 kD=1.0 的简化模型中，620 g 任务也存在有效悬停点及足够的采样推力包络。因此设计不再依赖人为提高涵道增益来获得通过。但 kD=1.0 不是实际无涵道实验，也不能证明真实涵道没有负面气动作用。涵道模型仍需独立校准。
+
+### 6.3 数值分辨率
+
+| 叶素数量 | 悬停功耗 (W/电机) | 持续推力 (N/涵道) | 额定短时推力 (N/涵道) |
+|---:|---:|---:|---:|
+| 32 | 29.1281 | 7.26884 | 10.14932 |
+| 64 | 29.1554 | 7.25764 | 10.22985 |
+| 128 | 29.1382 | 7.25335 | 10.22381 |
+
+64 至 128 叶素的悬停功耗和持续推力变化均约 0.059%，当前设定的数值分辨率检查通过。该结果说明径向离散误差较小，并不证明模型的真实物理误差同样小。
+
+最新结果的气动覆盖统计为 3 种翼型、21 组极线、949 个数据点；部分数据存在未收敛迎角缺口。本次结果包没有包含原始极线和 XFOIL 日志，因此当前记录只核对覆盖统计，不能独立验证新增极线的各项气动系数。
+
+## 7. 当前结论与下一阶段工程工作
+
+**可以将 Candidate 122 作为第一款原型的气动几何设计基准，进入 Inventor 概念建模，但不能直接用于制造和飞行。**
+
+1. 完成整机质量表，实测电机、电调、电池、机架、涵道、桨叶及控制系统的质量，核实 420 g 空机预算。
+2. 使用原有商业桨叶和有防护的推力台，采集转速、推力、转矩、电压、电流、温度数据，校准电机模型。
+3. 利用 `CAD_Sections/section_01.csv` 至 `section_20.csv` 建立桨叶截面与放样曲面，结合电机轴和桨毂安装方式完善结构。
+4. 设计涵道进气唇口、桨尖间隙、旋翼轴向位置和扩压段；通过 CFD 及实验研究实际推力和干扰。
+5. 完成桨叶材料、桨根连接、离心载荷、弯曲/扭转载荷、疲劳及结构强度评估；确认制造工艺和动平衡。
+6. 经结构安全评估后，在有防护和远程停机措施的试验台上验证静推力、功耗和 120 s 温升。逐步加载，不直接进行未经验证的高转速或持续满负荷试验。
+7. 只有在实物验证满足推力余量、电气及热约束后，才进入受控整机悬停测试。
+
+当前完成的是数值气动设计与动力可行性筛选，而非完整涵道三维气动验证、结构安全认证或实际飞行验证。
+
+## 8. 代码与运行说明（Windows / MATLAB）
+
+仓库：[ssybh2/ProjectWeek](https://github.com/ssybh2/ProjectWeek)。保留原有 2000 g V4 代码和轻载任务版；不覆盖本地 V1–V3 或历史计算结果。
+
+| 文件 | 用途 |
+|---|---|
+| `Run_Design_620g.m` | 当前 620 g / 120 s 任务优化入口 |
+| `Run_Design_V4.m` | 原 2000 g 多目标优化入口 |
+| `Extend_XFOIL_V4.m` | 可选的 Re=20000 气动数据库扩展 |
+| `README_620g.md` | 轻载程序补充说明及早期 E387 预计算记录；不是最新最终选型 |
+| `.gitignore` | 忽略本地配置、XFOIL 数据及生成结果 |
+
+### 8.1 已关联仓库的本地工程
+
+PowerShell：
+
+```powershell
+cd "D:\大三课件\2004\Ducted_Propeller_Design\Ducted_Propeller_Design"
+git status
+git pull --ff-only origin main
 ```
 
-Low-Re XFOIL convergence is not guaranteed. Missing/invalid/out-of-range polar data are not considered valid final samples. V4 accepts merged XFOIL polar text files named NACA4412_Re100000.txt etc. in Airfoil_Data and automatically discovers Re=20000 files if present. The optional second argument points to a different existing project directory, e.g. Run_Design_V4('quick','D:/my/project').
+### 8.2 首次关联（仅用于尚未初始化 Git 的现有工程）
 
-## Inputs and limits
-
-Default: two 230 mm propellers, 2 kg, 980 RPM/V, 11.1 V, equivalent 0.123 ohm motor resistance, 0.7 A no-load current, assumed 1.25 duct thrust ratio, 10 A provisional continuous screening threshold, 20 A short screening threshold, 1.25 peak TWR. Existing Design_Config.m overrides matching defaults. No automatic raising of limits. Neither threshold nor simplified duct/motor model is thermally or experimentally validated. The loaded voltage cases are sensitivity assumptions, not a battery discharge model.
-
-The geometry has six chord-offset and six twist-offset controls, with PCHIP interpolation and bounds on chord, twist, local solidity and gradients. The V3 winning template is included with zero offsets. V4 uses sampled BEMT inflow roots, the V3 approximate duct momentum relation and open-rotor Prandtl losses. The motor model uses required voltage = RPM/KV + R*I, electrical power = V_motor*I/eta_ESC, bus current = power/V_bus. Final samples must satisfy polar coverage, residual, positive forces, voltage and both current checks. No extrapolated polar sample is accepted.
-
-The Pareto objectives are nominal combined mass, low-voltage combined mass, low-voltage short thrust and nominal hover power. The reported hover power is the lowest sampled power at or above target thrust within the short electrical screen; it is not an exact-target or certified continuous hover measurement. Combined mass is min(continuous lift mass, short lift mass / target TWR). Ranking uses an explicit weighted score; the Pareto set is exported separately. Search is finite/stochastic, not a proven global optimum. Candidate maxima are sampled, not certified upper bounds. A zero envelope means no valid positive sample; NaN hover power means the target was not found in valid short-screen samples. 64/128 comparison checks four envelope metrics within 3%; it is not proof of full convergence. A pass is only a numerical screen.
-
-## Output
-
-Each run writes Results_V4_<timestamp> and a matching ZIP, without overwriting V2/V3.
-
-- summary.txt: selected finalist and numerical pass status
-- candidate_rankings.csv, pareto_front.csv, search_state.mat: coarse search
-- finalists_64.csv, finalists_128.csv, mesh_convergence.csv: refined ranking and resolution check
-- performance_map.csv: voltage/current feasibility and invalid-sample counts
-- voltage_mass_sensitivity.csv, duct_sensitivity.csv: performance sensitivity
-- control_points.csv, blade_geometry.csv, CAD_Sections/: aerodynamic geometry study only
-- polar_coverage.csv: input polar bounds and gaps
-- pareto.png, geometry.png, performance.png, voltage_mass.png, blade_3d.png: figures if graphics export succeeds
-
-The ZIP includes the new results only; retain source and input polars locally. Do not use any exported geometry for manufacturing or flight without structural/thermal checks and guarded thrust stand validation. Next experimental priority: RPM, torque, thrust, loaded voltage, current and motor temperature with the original commercial propeller, followed by ducted tests.
-
-## Safe Git synchronization
-
-For an existing non-Git MATLAB project, open PowerShell in its inner project directory, back up the directory first, then:
+先备份工程，确认当前目录不属于其他 Git 仓库，再执行：
 
 ```powershell
 git init -b main
@@ -60,4 +363,54 @@ git branch --set-upstream-to=origin/main main
 git status
 ```
 
-If the folder already belongs to a Git repository, inspect git status, git remote -v and git rev-parse --show-toplevel first; do not replace an unrelated origin. For a linked clean main branch, subsequent updates: git pull --ff-only origin main. Stop on conflicts. No reset --hard or clean -fd. Existing untracked MATLAB data and old scripts are not overwritten by these commands unless a name conflicts, in which case Git should stop. Do not git add . indiscriminately; stage only intended source files.
+如已存在其他 origin、同名未跟踪文件冲突或本地修改，请先检查，不使用 reset --hard 或 clean -fd，也不要直接 git add . 上传本地数据。
+
+### 8.3 MATLAB
+
+在已有工程根目录运行。需保留 `Airfoil_Data/` 下的 XFOIL 极线数据及 `Design_Config.m`；如果已计算低雷诺数数据，无需重新运行 XFOIL。
+
+```matlab
+Run_Design_620g('quick')  % 快速检查及搜索
+Run_Design_620g('full')   % 更广泛的搜索
+```
+
+备选质量计算（第三个参数单位为 kg）：
+
+```matlab
+Run_Design_620g('full',pwd,0.800)
+```
+
+若缺少 Re=20000 数据，可使用已配置的 XFOIL 6.99：
+
+```matlab
+Extend_XFOIL_V4
+```
+
+旧设计复现：
+
+```matlab
+Run_Design_V4('full')
+```
+
+620 g 版会覆盖程序内的设计质量变量，而不修改原有 Design_Config.m 文件。默认 620 g，其余匹配的配置参数从本地文件读取；运行前检查本地实际参数。MATLAB 原生运行已有用户导出结果支持，不能据此保证其他版本或所有输入组合都无错误。
+
+### 8.4 输出文件
+
+每次运行生成独立的 `Results_620g_<timestamp>/` 和对应 ZIP，不覆盖旧结果。
+
+| 文件 | 内容 |
+|---|---|
+| `summary.txt` | 任务筛选结论、悬停功耗和耗电 |
+| `candidate_rankings.csv`、`pareto_front.csv` | 粗筛排名和非支配方案 |
+| `search_state.mat` | 几何参数及搜索状态 |
+| `finalists_64.csv`、`finalists_128.csv` | 精细筛选结果 |
+| `mesh_convergence.csv` | 32/64/128 叶素分辨率对比 |
+| `performance_map.csv` | 转速、推力、转矩、电流、电压和有效性诊断 |
+| `voltage_mass_sensitivity.csv` | 电压与质量筛选上限 |
+| `duct_sensitivity.csv` | 涵道推力比敏感性 |
+| `polar_coverage.csv` | 气动极线覆盖情况 |
+| `control_points.csv`、`blade_geometry.csv` | 弦长和安装角 |
+| `CAD_Sections/` | 三维气动截面坐标，仅用于概念建模 |
+| `pareto.png`、`geometry.png`、`performance.png`、`voltage_mass.png`、`blade_3d.png` | 自动生成的图形（绘图成功时） |
+
+结果 ZIP 默认只包含本次结果。如需完整复现和审查，还应单独保留原始 XFOIL 文件、运行日志、配置及代码版本。
