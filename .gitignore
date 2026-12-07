@@ -1,0 +1,10 @@
+# Local MATLAB project data and machine-specific settings
+/Airfoil_Data/
+/Results/
+/Results_V*/
+/Results_V*.zip
+/Design_Config.m
+/test_xfoil.*
+/test_polar.txt
+*.asv
+*.m~
