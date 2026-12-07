@@ -302,7 +302,7 @@ if size(xy,1)<20,warning('CAD skipped: invalid coordinates.');return;end
 folder=fullfile(out,'CAD_Sections');mkdir(folder); X=[];Y=[];Z=[];
 for i=1:numel(r)
  y=(xy(:,1)-.25)*c(i);z=xy(:,2)*c(i);
- X(:,i)=r(i)*1000;Y(:,i)=1000*(y*cosd(b(i))-z*sind(b(i)));Z(:,i)=1000*(y*sind(b(i))+z*cosd(b(i)));
+ X(:,i)=repmat(r(i)*1000,size(y));Y(:,i)=1000*(y*cosd(b(i))-z*sind(b(i)));Z(:,i)=1000*(y*sind(b(i))+z*cosd(b(i)));
  writetable(table(X(:,i),Y(:,i),Z(:,i),'VariableNames',{'Radial_X_mm','Tangential_Y_mm','Axial_Z_mm'}),fullfile(folder,sprintf('section_%02d.csv',i)));
 end
 try
