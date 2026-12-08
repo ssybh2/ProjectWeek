@@ -19,17 +19,32 @@ for i=1:numel(names)
         websave([raw '.download'],urls{i},weboptions('Timeout',60));
         movefile([raw '.download'],raw,'f');
     end
-    % Read normalized Selig coordinates; reject split Lednicer/HTML formats.
-    lines=regexp(fileread(raw),'\r\n|\n|\r','split'); xy=zeros(0,2);
+    % UIUC individual files can use either Selig or Lednicer format.
+    % Lednicer lists upper/lower counts followed by LE-to-TE surfaces.
+    lines=regexp(fileread(raw),'\r\n|\n|\r','split'); xy=zeros(0,2); counts=[];
     for j=2:numel(lines)
-        s=regexprep(lines{j},'#.*$',''); v=sscanf(s,'%f');
+        ss=strtrim(regexprep(lines{j},'#.*$','')); v=sscanf(ss,'%f');
+        if isempty(xy)&&isempty(counts)&&numel(v)==2&&all(v>=10)&&all(v==round(v))
+            counts=v(:)'; continue
+        end
         if numel(v)==2 && all(isfinite(v)) && v(1)>=-.1 && v(1)<=1.1 && abs(v(2))<.5
             xy(end+1,:)=v(:)'; %#ok<AGROW>
         end
     end
+    if ~isempty(counts)
+        assert(sum(counts)==size(xy,1),'Lednicer coordinate count mismatch for %s',name);
+        upper=xy(1:counts(1),:); lower=xy(counts(1)+1:end,:);
+        if upper(1,1)>upper(end,1), upper=flipud(upper); end
+        if lower(1,1)>lower(end,1), lower=flipud(lower); end
+        assert(upper(1,1)<.05&&lower(1,1)<.05&&upper(end,1)>.85&&lower(end,1)>.85,'Unexpected Lednicer order: %s',name);
+        upper=flipud(upper);
+        if norm(upper(end,:)-lower(1,:))<1e-8, lower=lower(2:end,:); end
+        xy=[upper;lower];
+    end
+    assert(size(xy,1)>=20,'Too few coordinate points for %s',name);
     [~,le]=min(xy(:,1));
-    assert(size(xy,1)>=20 && xy(1,1)>.85 && xy(end,1)>.85 && le>2 && le<size(xy,1)-1 && min(xy(:,1))<.05, ...
-        'Invalid or non-Selig coordinate order for %s. Inspect original file %s.',name,raw);
+    assert(xy(1,1)>.85 && xy(end,1)>.85 && le>2 && le<size(xy,1)-1 && min(xy(:,1))<.05, ...
+        'Invalid coordinate order for %s. Inspect original file %s.',name,raw);
     fid=fopen(fullfile(folder,[name '.dat']),'wt'); assert(fid>=0);
     fprintf(fid,'%s\n',name); fprintf(fid,'%.8f %.8f\n',xy'); fclose(fid);
 end
