@@ -73,7 +73,7 @@ for i=1:numel(names)
         stem=sprintf('%s_Re%d',name,R); dst=[stem '.txt'];
         d=[];
         if isfile(dst)&&~force
-            d=Read_Xfoil_Polar(dst);
+            d=readV5Polar(dst);
         end
         if size(d,1)<8||force
             d=[];
@@ -87,7 +87,7 @@ for i=1:numel(names)
                 fprintf(fid,'PLOP\nG\n\nLOAD %s.dat\nPANE\nOPER\nVISC %d\nITER 300\nPACC\n%s\n\n%s\nPACC\n\nQUIT\n',name,R,tmp,sweep); fclose(fid);
                 [status,msg]=system(sprintf('"%s" < "%s" > "%s" 2>&1',xfoilExe,inp,log));
                 if status~=0, warning('XFOIL exit %d for %s: %s (see %s)',status,stem,msg,log); end
-                if isfile(tmp), d=[d;Read_Xfoil_Polar(tmp)]; end %#ok<AGROW>
+                if isfile(tmp), d=[d;readV5Polar(tmp)]; end %#ok<AGROW>
             end
             if ~isempty(d), [~,ix]=unique(d(:,1)); d=d(ix,:); end
             if size(d,1)>=8
@@ -111,4 +111,18 @@ end
 writetable(cell2table(rows,'VariableNames',{'Airfoil','Re','Rows','AlphaMin','AlphaMax','MaxAlphaGap'}),fullfile(dataRoot,'polar_preparation.csv'));
 assert(isempty(missing),'Incomplete polar grid; inspect XFOIL logs and rerun. Missing: %s',strjoin(missing,', '));
 fprintf('Prepared %d polar datasets in %s. Gaps remain possible; solver rejects invalid interpolation.\n',numel(names)*numel(re),folder);
+end
+
+function d=readV5Polar(path)
+% Read XFOIL's standard alpha CL CD CDp CM ... table after dashed header.
+fid=fopen(path,'r'); if fid<0, error('Cannot open %s',path); end
+cleanup=onCleanup(@()fclose(fid)); %#ok<NASGU>
+d=zeros(0,3); started=false;
+while ~feof(fid)
+    s=fgetl(fid); if ~ischar(s), break; end
+    if ~started, if ~isempty(regexp(s,'^\s*-{3,}\s+-{3,}','once')), started=true; end; continue; end
+    v=sscanf(s,'%f');
+    if numel(v)>=5 && all(isfinite(v(1:3))) && v(3)>0, d(end+1,:)=v(1:3)'; end %#ok<AGROW>
+end
+if ~isempty(d), [~,ix]=unique(d(:,1)); d=d(ix,:); end
 end
