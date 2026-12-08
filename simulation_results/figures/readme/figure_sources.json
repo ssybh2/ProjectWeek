@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run": "Results_620g_20261207_170703_445",
+  "figures": {
+    "01_mission_summary.png": {
+      "title": "620 g 基准：两分钟任务的数值余量",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/finalists_128.csv",
+          "sha256": "411c88c8eafe3a7009fd40dd4957419ba98e7efaec948bb715b45ba22b3a44dc"
+        }
+      ],
+      "note": "左图为有效转速的采样包络，不能视为实测保证或连续可达区间。右图假设电压与功耗恒定。\n620 g 尚需核实移动装置质量；230 mm 历史几何需按课程直径要求修正。",
+      "derived_metrics": {
+        "selected_id": 122,
+        "hover_W_per_motor": 29.13823612983,
+        "mission_mAh": 200.877689713206,
+        "usable_fraction": 0.11413505097341249
+      }
+    },
+    "02_candidate_selection.png": {
+      "title": "为什么选择 122，而不是粗筛功耗最低的 119？",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/candidate_rankings.csv",
+          "sha256": "f917ec6204b07b68dd19a49393bef1e72bb2beb703000019d1965dc60fc9ab38"
+        },
+        {
+          "path": "Results_620g_20261207_170703_445/finalists_128.csv",
+          "sha256": "411c88c8eafe3a7009fd40dd4957419ba98e7efaec948bb715b45ba22b3a44dc"
+        }
+      ],
+      "note": "119 在粗筛时约 28.66 W，但精细复核未找到有效近目标持续悬停点。\n最终 128 叶素候选均为二叶桨；三、四叶桨尚未获得同等精度比较，不能据此断言二叶始终最优。"
+    },
+    "03_blade_geometry.png": {
+      "title": "Candidate 122 的几何应看什么？",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/blade_geometry.csv",
+          "sha256": "c61e77079197e343a3bb38d5245accd1791d27045211b391f6bfee0c3d99a40e"
+        },
+        {
+          "path": "Results_620g_20261207_170703_445/control_points.csv",
+          "sha256": "0d675085d5757b32a949abd5d90957e28fdbe99cd8031414c47c9501ffdb569e"
+        }
+      ],
+      "note": "安装角 β 不等于实际迎角 α；设计转速 6500 RPM 不等于预测悬停转速 5207 RPM。\n这是历史 230 mm 仿真基准。实际旋转包络、桨毂安装与结构强度仍需独立检查。"
+    },
+    "04_operating_envelope.png": {
+      "title": "29.14 W 的悬停点，气动与电气都必须有效",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/performance_map.csv",
+          "sha256": "5e632104d6df9e1b3bd129bd0ee232895605c0410fbc042f05b657a8d2f3beb4"
+        },
+        {
+          "path": "Results_620g_20261207_170703_445/finalists_128.csv",
+          "sha256": "411c88c8eafe3a7009fd40dd4957419ba98e7efaec948bb715b45ba22b3a44dc"
+        }
+      ],
+      "note": "断线表示无有效样本或未通过筛选，不是零推力；不插值跨越无效区间。\n电流阈值是模型假设，采样包络不能代替热测试或实测电机标定。",
+      "derived_metrics": {
+        "hover_row": {
+          "RPM": 5206.80208333333,
+          "TotalThrust_N": 3.04098640781417,
+          "Electrical_W": 29.13823612983,
+          "MotorEquivalent_A": 4.74390018983277,
+          "Bus_A": 2.6250663180027,
+          "Duty": 0.531221898530592
+        }
+      }
+    },
+    "05_design_iterations.png": {
+      "title": "主要突破来自任务质量与动力匹配",
+      "inputs": [
+        {
+          "path": "simulation_results/iteration_comparison.csv",
+          "sha256": "c64291d8fb32df87fd3f55e7be5cfa7ad733d01839e2085e2d0d72c630149b10"
+        }
+      ],
+      "note": "V4 → 620 g 的单电机预测功耗下降约 79.8%，主要来自整机质量与工作点变化。\nV1 使用人工演示极线；不同阶段的极线覆盖、求解及筛选方法也有差异。"
+    },
+    "06_sensitivity.png": {
+      "title": "结果对电压和涵道假设有多敏感？",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/voltage_mass_sensitivity.csv",
+          "sha256": "b179e49968a2123aa3b200a7f2728336f48ca114ccfd3e158db8411c99e9fa87"
+        },
+        {
+          "path": "Results_620g_20261207_170703_445/duct_sensitivity.csv",
+          "sha256": "aae129712113b4b90e22d40ecdf47873439579dec2f9bdb5b70f252bcf69706b"
+        },
+        {
+          "path": "Results_V4_20261207_164501_946/voltage_mass_sensitivity.csv",
+          "sha256": "06a91356fe7581e45809de9d35d6033be04f9e00bcb146ceb7d78b233b6f1dc2"
+        }
+      ],
+      "note": "综合质量上限不是安全起飞质量，也不保证所有较轻质量都有有效悬停点。\nkD = 1.0 不是实际无涵道实验；右图不能证明真实涵道一定带来收益。"
+    },
+    "07_mesh_convergence.png": {
+      "title": "径向离散误差较小，仍须校准物理模型",
+      "inputs": [
+        {
+          "path": "Results_620g_20261207_170703_445/mesh_convergence.csv",
+          "sha256": "9e14379c29ebd21a73de84a512716fba2721334dbd60eddbe7e94080c26a37f7"
+        }
+      ],
+      "note": "3% 判据针对四项推力包络；功率曲线为辅助观察。各组重新采样的 RPM 点也有差异。\n这项检查只能支持径向分辨率选择，不能说明 XFOIL、涵道、电机或热模型的真实误差小于 3%。",
+      "derived_metrics": {
+        "max_64_to_128_thrust_change_pct": 0.05910396626145342
+      }
+    },
+    "08_airfoil_polars.png": {
+      "title": "三种翼型参与比较，而不是预先指定 SD7037",
+      "inputs": [
+        {
+          "path": "Airfoil_Data/NACA4412_Re50000.txt",
+          "sha256": "0641f3b19a8a55bbdf7b715b6a77815eb8f6948642a77316b101f308d0176696"
+        },
+        {
+          "path": "Airfoil_Data/E387_Re50000.txt",
+          "sha256": "b27e919e5801195728646c47a16d394d7f0d5a9205f8b00f8e287bc8f85eb555"
+        },
+        {
+          "path": "Airfoil_Data/SD7037_Re50000.txt",
+          "sha256": "80bb96291aa74b8d58a06d23b6983a25d13d7e5c9dfb294efb9a1fc0764bc37b"
+        }
+      ],
+      "note": "相邻迎角间距超过 1° 的数据段断开，不对未收敛缺口补线。数值极线不是风洞实测。\n最终选型依赖整个旋翼、电机和供电系统的任务功耗与可行性，而不是最高 CL/CD。"
+    },
+    "candidate122_cad_report.png": {
+      "title": "报告中的 Candidate 122 概念 STEP 实体渲染",
+      "inputs": [
+        {
+          "path": "docs/source_reports/AERO2004_Propeller_Design_Report_CN.pdf",
+          "sha256": "2e5a5b47aab1b269bc3e6f7efbda63815a620cfd8afef5f5e43e28a3b08aed3b"
+        }
+      ],
+      "pdf_page": 8,
+      "figure": 9,
+      "note": "Extracted embedded image, not a regenerated or dimension-verified CAD model."
+    }
+  }
+}
