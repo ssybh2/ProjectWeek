@@ -1,6 +1,6 @@
 function Prepare_V5_Airfoils(xfoilExe,dataRoot,force)
-% Fetch original UIUC coordinates and produce fresh, comparable XFOIL polars.
-% Run on a machine with internet access and XFOIL installed.
+% Load bundled UIUC mirror coordinates and produce fresh, comparable XFOIL polars.
+% Run offline on a machine with XFOIL installed.
 root=fileparts(mfilename('fullpath'));
 if nargin<1||isempty(xfoilExe), xfoilExe='xfoil'; end
 if nargin<2||isempty(dataRoot), dataRoot=fullfile(root,'V5_data'); end
@@ -10,15 +10,31 @@ if ~isfolder(dataRoot), mkdir(dataRoot); end
 [ok,a]=fileattrib(dataRoot); assert(ok); dataRoot=a.Name;
 folder=fullfile(dataRoot,'Airfoil_Data'); if ~isfolder(folder), mkdir(folder); end
 rawFolder=fullfile(dataRoot,'UIUC_original'); if ~isfolder(rawFolder), mkdir(rawFolder); end
-[names,re,urls]=V5_AirfoilCatalog();
-writetable(table(names(:),urls(:),'VariableNames',{'Airfoil','SourceURL'}),fullfile(dataRoot,'coordinate_sources.csv'));
+[names,re,~]=V5_AirfoilCatalog();
+% Offline, provenance-tracked UIUC coordinate snapshot from AeroSandbox.
+bundle=jsondecode(fileread(fullfile(root,'V5_UIUC_coordinates.json')));
+records=bundle.records;
+assert(numel(records)==numel(names),'Incomplete bundled coordinate catalog.');
+sources=cell(numel(names),1); upstream=sources; blob=sources;
 for i=1:numel(names)
     name=names{i}; raw=fullfile(rawFolder,[name '.dat']);
-    if force||~isfile(raw)
-        fprintf('Downloading %s from UIUC\n',name);
-        websave([raw '.download'],urls{i},weboptions('Timeout',60));
-        movefile([raw '.download'],raw,'f');
+    k=find(strcmp({records.name},name));
+    assert(isscalar(k),'Missing or duplicated bundled coordinate: %s',name);
+    entry=records(k);
+    sources{i}=entry.source; upstream{i}=entry.upstream; blob{i}=entry.blob_sha;
+    % Always use the same geometry snapshot, invalidating polars if changed.
+    data=entry.raw;
+    oldData='';
+    if isfile(raw), oldData=fileread(raw); end
+    if ~strcmp(strrep(oldData,char(13),''),strrep(data,char(13),''))
+        for R=re
+            stale=fullfile(folder,sprintf('%s_Re%d.txt',name,R));
+            if isfile(stale), delete(stale); end
+        end
+        fid=fopen(raw,'wb'); assert(fid>=0,'Cannot write %s',raw);
+        fwrite(fid,unicode2native(data,'UTF-8'),'uint8'); fclose(fid);
     end
+    fprintf('Using bundled UIUC coordinates: %s (%d points)\n',name,entry.points);
     % UIUC individual files can use either Selig or Lednicer format.
     % Lednicer lists upper/lower counts followed by LE-to-TE surfaces.
     lines=regexp(fileread(raw),'\r\n|\n|\r','split'); xy=zeros(0,2); counts=[];
@@ -48,6 +64,7 @@ for i=1:numel(names)
     fid=fopen(fullfile(folder,[name '.dat']),'wt'); assert(fid>=0);
     fprintf(fid,'%s\n',name); fprintf(fid,'%.8f %.8f\n',xy'); fclose(fid);
 end
+writetable(table(names(:),sources,upstream,blob,'VariableNames',{'Airfoil','MirrorSourceURL','UIUCUpstreamURL','MirrorBlobSHA'}),fullfile(dataRoot,'coordinate_sources.csv'));
 old=pwd; cleanup=onCleanup(@()cd(old)); cd(folder);
 missing={}; rows={};
 for i=1:numel(names)
