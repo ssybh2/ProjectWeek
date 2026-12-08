@@ -13,7 +13,7 @@ https://m-selig.web.engr.illinois.edu/ads/coord_database.html
 - Drela: AG24, AG35, AG36
 - High lift: S1223, FX63-137 (file name FX63137)
 
-NACA2408 replaces the originally proposed NACA4408 because the former has a verified coordinate entry. UIUC coordinates are geometry inputs, not wind-tunnel validation of our propeller. Fresh polars for all 15 candidates use the same XFOIL settings. The downloader preserves originals and converts Selig or Lednicer coordinate order to a uniform XFOIL/CAD input format.
+NACA2408 replaces the originally proposed NACA4408 because the former has a verified coordinate entry. UIUC coordinates are geometry inputs, not wind-tunnel validation of our propeller. Fresh polars for all 15 candidates use the same XFOIL settings. HTTP 403 fix: V5_UIUC_coordinates.json bundles all 15 coordinate files from the AeroSandbox UIUC mirror (https://github.com/peterdsharpe/AeroSandbox/tree/master/aerosandbox/geometry/airfoil/airfoil_database), with per-file Git blob SHA and UIUC upstream reference. Preparation uses this snapshot offline, preserves source text and normalizes coordinate format. Mirror coordinates are not claimed byte-identical to the latest official UIUC files. No websave is required. Existing polar files are invalidated if the coordinate snapshot changes.
 
 Reynolds grid: 20k, 30k, 50k, 75k, 100k, 125k, 150k, 200k, 300k.
 AoA: -8 to +15 degrees, 0.5-degree planned step; separate positive/negative sweeps, 300 iterations. 135 polar datasets, 6345 distinct planned AoA points; actual convergence may be lower. Nonconverged points are not fabricated. All 135 files must have at least eight distinct valid rows for the design run; gaps greater than 1 degree or out-of-range final operating points remain invalid. Inspect XFOIL logs and polar_preparation.csv; no claim of physical validation.
@@ -35,7 +35,7 @@ git worktree add --track -b feature/expanded-airfoil-optimisation ../ProjectWeek
 cd ../ProjectWeek-V5
 ```
 
-Requires MATLAB and working XFOIL 6.99 installed separately, internet access to UIUC on the first preparation, and MATLAB on PATH for the following commands. Replace the executable path with your actual XFOIL path:
+Requires MATLAB and working XFOIL 6.99 installed separately, and MATLAB on PATH for the following commands. Replace the executable path with your actual XFOIL path:
 
 ```powershell
 $env:XFOIL_EXE = 'C:\path\to\xfoil.exe'
@@ -50,7 +50,7 @@ Prepare_V5_Airfoils('C:\path\to\xfoil.exe')
 Run_Design_V5('quick',[],0.857,227)
 ```
 
-Preparation resumes existing valid polar files. To regenerate, call Prepare_V5_Airfoils(exe,[],true); it overwrites only V5 workspace inputs. If a condition fails, inspect the logs and rerun; do not silently omit that airfoil.
+Preparation uses the bundled offline coordinate snapshot and resumes existing valid polar files. To regenerate, call Prepare_V5_Airfoils(exe,[],true); it overwrites only V5 workspace inputs. If a condition fails, inspect the logs and rerun; do not silently omit that airfoil.
 
 Full equal-budget comparison, once quick mode works:
 ```powershell
