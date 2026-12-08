@@ -1,0 +1,9 @@
+NO VERIFIED NUMERICAL PASS AMONG REFINED CANDIDATES
+Candidate 56: SD7037, 2 blades
+Evaluated 153, refined 19 at 64, 3 at 128 sections
+Nominal combined mass 1.542 kg; low-voltage combined mass 1.443 kg at 10.50 V
+Nominal continuous/short sampled thrust 7.561 / 9.815 N
+Nominal hover power 144.459 W at 9318 RPM; hover found within short screen 1
+64/128 envelope difference <3% for all four thrust metrics: 1
+Zero envelope thrust means no valid positive sample; not physical zero thrust. NaN hover means target not reachable in valid short-screen samples.
+Stochastic finite search; no global guarantee. Sample maxima are not certified limits. kD 1.25 and 10.0 A continuous threshold unvalidated. No thermal or structural validation.

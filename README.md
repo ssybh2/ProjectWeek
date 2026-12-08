@@ -168,7 +168,7 @@ $$
 
 ## 5. 当前最新仿真结果（2026-12-07）
 
-数据来源：本地 MATLAB 导出的 `Results_620g_20261207_170703_445.zip`。本文数值来自该结果包的 `summary.txt`、`candidate_rankings.csv`、`finalists_128.csv`、`performance_map.csv`、`search_state.mat` 及敏感性、几何、网格检查 CSV。原始结果包和本地 XFOIL 数据未上传公开仓库。
+数据来源：本地 MATLAB 导出的 `Results_620g_20261207_170703_445.zip`。本文数值来自该结果包的 `summary.txt`、`candidate_rankings.csv`、`finalists_128.csv`、`performance_map.csv`、`search_state.mat` 及敏感性、几何、网格检查 CSV。完整原始结果已按同名目录归档，XFOIL 极线与运行记录见 `Airfoil_Data/`；重复 ZIP 保留本地，详见[归档索引](simulation_results/README.md)。
 
 程序输出：
 
@@ -312,7 +312,7 @@ $$
 
 64 至 128 叶素的悬停功耗和持续推力变化均约 0.059%，当前设定的数值分辨率检查通过。该结果说明径向离散误差较小，并不证明模型的真实物理误差同样小。
 
-最新结果的气动覆盖统计为 3 种翼型、21 组极线、949 个数据点；部分数据存在未收敛迎角缺口。本次结果包没有包含原始极线和 XFOIL 日志，因此当前记录只核对覆盖统计，不能独立验证新增极线的各项气动系数。
+最新结果的气动覆盖统计为 3 种翼型、21 组极线、949 个数据点；部分数据存在未收敛迎角缺口。`Airfoil_Data/` 已补齐原始极线、XFOIL 命令和日志，可用于复核输入及收敛过程；本次归档未重新运行求解器，也不构成实验验证。
 
 ## 7. 当前结论与下一阶段工程工作
 
@@ -337,8 +337,12 @@ $$
 | `Run_Design_620g.m` | 当前 620 g / 120 s 任务优化入口 |
 | `Run_Design_V4.m` | 原 2000 g 多目标优化入口 |
 | `Extend_XFOIL_V4.m` | 可选的 Re=20000 气动数据库扩展 |
+| `Run_Design.m`、`Propeller_Design.m` | 早期设计入口及求解程序 |
+| `Run_Design_V3.m`、`Propeller_Design_V3.m` | V3 设计入口及求解程序 |
+| `Read_Xfoil_Polar.m`、`Run_XFOIL.m` | 极线读取与 XFOIL 批处理 |
+| `Design_Config.example.m` | 当前参数的可移植示例，新克隆时可复制为 `Design_Config.m` |
 | `README_620g.md` | 轻载程序补充说明及早期 E387 预计算记录；不是最新最终选型 |
-| `.gitignore` | 忽略本地配置、XFOIL 数据及生成结果 |
+| `.gitignore` | 保留已归档结果与输入，忽略本地配置、临时文件、重复 ZIP 和后续新结果目录 |
 
 ### 8.1 已关联仓库的本地工程
 
@@ -367,7 +371,7 @@ git status
 
 ### 8.3 MATLAB
 
-在已有工程根目录运行。需保留 `Airfoil_Data/` 下的 XFOIL 极线数据及 `Design_Config.m`；如果已计算低雷诺数数据，无需重新运行 XFOIL。
+在已有工程根目录运行。需保留 `Airfoil_Data/` 下的 XFOIL 极线数据及 `Design_Config.m`；如果已计算低雷诺数数据，无需重新运行 XFOIL。新克隆工程已包含归档极线，可先将 `Design_Config.example.m` 复制为 `Design_Config.m` 并按本机设置 XFOIL 路径；已有本地配置无需替换。
 
 ```matlab
 Run_Design_620g('quick')  % 快速检查及搜索
@@ -417,7 +421,9 @@ Run_Design_V4('full')
 
 ## 9. 仿真结果归档与可视化
 
-[查看五个阶段的仿真数据索引](simulation_results/README.md)。当前精选归档包括阶段结论、桨叶控制点、最新 128 叶素筛选、数值收敛、涵道与电压敏感性、极线覆盖和桨叶数量对比。图片为基于导出 CSV 重绘的 SVG，原始 MATLAB PNG 尚未在此次精选提交中同步。
+[查看各阶段的仿真数据索引](simulation_results/README.md)。除已有精选数据和重绘 SVG 外，现已补齐当前工作区的 5 组完整原始输出（含两次 V4 运行）：161 份文件、22 张 MATLAB 原始 PNG、3 个 MAT 搜索状态及完整 CAD 截面；另归档 107 份 XFOIL 输入与运行记录。完整性清单见 [SHA-256 清单](simulation_results/full_archive_manifest.csv)。V1 原始结果不在当前工作区，保留已有摘要。
+
+![620 g 原始 MATLAB 几何图](Results_620g_20261207_170703_445/geometry.png)
 
 ![Candidate 122 几何](simulation_results/figures/620g_blade_geometry.svg)
 

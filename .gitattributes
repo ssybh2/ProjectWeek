@@ -1,0 +1,7 @@
+# Preserve exported data bytes so archive SHA-256 checks remain reproducible.
+/Airfoil_Data/** -text
+/Results/** -text
+/Results_V3_20261207_163041_382/** -text
+/Results_V4_20261207_164332_606/** -text
+/Results_V4_20261207_164501_946/** -text
+/Results_620g_20261207_170703_445/** -text

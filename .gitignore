@@ -11,3 +11,22 @@
 
 /Results_620g_*/
 /Results_620g_*.zip
+
+# Keep redundant ZIP packages and XFOIL scratch files local.
+/Results.zip
+/Airfoil_Data/*.tmp
+/Airfoil_Data/QUIT
+
+# Publish the audited input snapshots and existing result runs only.
+!/Airfoil_Data/
+/Airfoil_Data/*
+!/Airfoil_Data/README.md
+!/Airfoil_Data/*.dat
+!/Airfoil_Data/*_Re[0-9]*.txt
+!/Airfoil_Data/*.inp
+!/Airfoil_Data/*.log
+!/Results/
+!/Results_V3_20261207_163041_382/
+!/Results_V4_20261207_164332_606/
+!/Results_V4_20261207_164501_946/
+!/Results_620g_20261207_170703_445/

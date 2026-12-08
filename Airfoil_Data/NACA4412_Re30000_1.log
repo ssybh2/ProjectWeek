@@ -1,0 +1,1683 @@
+
+ ===================================================
+  XFOIL Version 6.99
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 160 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>   ...............................................
+
+  G raphics-enable flag:        T
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>   ...............................................
+
+  G raphics-enable flag:        F
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>  
+ XFOIL   c>   Max thickness =     0.120035  at x =   0.300
+ Max camber    =     0.040000  at x =   0.402
+
+ Buffer airfoil set using 331 points
+
+ Blunt trailing edge.  Gap =  0.00252
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+ Blunt trailing edge.  Gap =  0.00252
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+.OPERi   c>  
+ M  =    0.0000
+ Re =     30000
+
+.OPERv   c>  
+.OPERv   c>  
+ Polar  1 newly created for accumulation
+ Airfoil archived with polar: NACA 4412                                       
+
+Enter  polar save filename  OR  <return> for no file   s>  
+ New polar save file available
+
+Enter  polar dump filename  OR  <return> for no file   s>  
+ Polar dump file will NOT be written
+
+ Polar accumulation enabled
+
+.OPERva   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  50     Hk =   3.913
+ MRCHUE: Inverse mode at  51     Hk =   4.099
+ MRCHUE: Inverse mode at  52     Hk =   4.280
+ MRCHUE: Inverse mode at  53     Hk =   4.458
+ MRCHUE: Inverse mode at  54     Hk =   4.631
+ MRCHUE: Inverse mode at  55     Hk =   4.801
+ MRCHUE: Inverse mode at  56     Hk =   4.968
+ MRCHUE: Inverse mode at  57     Hk =   5.131
+ MRCHUE: Inverse mode at  58     Hk =   5.292
+ MRCHUE: Inverse mode at  59     Hk =   5.451
+ MRCHUE: Inverse mode at  60     Hk =   5.607
+ MRCHUE: Inverse mode at  61     Hk =   5.761
+ MRCHUE: Inverse mode at  62     Hk =   5.913
+ MRCHUE: Inverse mode at  63     Hk =   6.062
+ MRCHUE: Inverse mode at  64     Hk =   6.210
+ MRCHUE: Inverse mode at  65     Hk =   6.356
+ MRCHUE: Inverse mode at  66     Hk =   6.501
+ MRCHUE: Inverse mode at  67     Hk =   6.644
+ MRCHUE: Inverse mode at  68     Hk =   6.785
+ MRCHUE: Inverse mode at  69     Hk =   6.925
+ MRCHUE: Inverse mode at  70     Hk =   7.064
+ MRCHUE: Inverse mode at  71     Hk =   7.201
+ MRCHUE: Inverse mode at  72     Hk =   7.337
+ MRCHUE: Inverse mode at  73     Hk =   7.471
+ MRCHUE: Inverse mode at  74     Hk =   7.605
+ MRCHUE: Inverse mode at  75     Hk =   7.737
+ MRCHUE: Inverse mode at  76     Hk =   7.867
+ MRCHUE: Inverse mode at  77     Hk =   7.995
+ MRCHUE: Inverse mode at  78     Hk =   8.119
+ MRCHUE: Inverse mode at  79     Hk =   8.238
+ MRCHUE: Inverse mode at  80     Hk =   8.348
+ MRCHUE: Inverse mode at  81     Hk =   8.447
+ MRCHUE: Inverse mode at  82     Hk =   8.531
+ MRCHUE: Inverse mode at  83     Hk =   8.579
+    side            2  ...
+ MRCHUE: Inverse mode at  72     Hk =   3.800
+ MRCHUE: Inverse mode at  73     Hk =   3.906
+ MRCHUE: Inverse mode at  74     Hk =   4.009
+ MRCHUE: Inverse mode at  75     Hk =   4.106
+ MRCHUE: Inverse mode at  76     Hk =   4.196
+ MRCHUE: Inverse mode at  77     Hk =   4.275
+ MRCHUE: Inverse mode at  78     Hk =   4.342
+ MRCHUE: Inverse mode at  79     Hk =   4.379
+ MRCHUE: Inverse mode at  81     Hk =   4.938
+ MRCHUE: Inverse mode at  82     Hk =   4.183
+ MRCHUE: Inverse mode at  83     Hk =   3.682
+ MRCHUE: Inverse mode at  84     Hk =   3.319
+ MRCHUE: Inverse mode at  85     Hk =   3.042
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+ idif Ue xi dudx           1  0.18023326      2.19273567E-03   82.195618    
+ Uenew xinew           2  2.97383908E-02  3.61800194E-04
+
+   1   rms: 0.7895E+00   max: 0.3988E+01   D at   86  2   RLX: 0.141
+       a =  0.000      CL =  0.4856
+      Cm = -0.1452     CD =  0.00858   =>   CDf =  0.01266    CDp = -0.00408
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   2   rms: 0.5377E+00   max: -.3341E+01   C at   80  2   RLX: 0.150
+       a =  0.000      CL =  0.4094
+      Cm = -0.1286     CD =  0.01017   =>   CDf =  0.01258    CDp = -0.00241
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   3   rms: 0.4128E+00   max: -.2472E+01   C at   80  2   RLX: 0.202
+       a =  0.000      CL =  0.3396
+      Cm = -0.1135     CD =  0.01246   =>   CDf =  0.01260    CDp = -0.00014
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+ idif Ue xi dudx           1  0.21756780      2.78627872E-03   78.085442    
+ Uenew xinew           2  6.83337748E-02  8.75115395E-04
+
+   4   rms: 0.3287E+00   max: 0.1779E+01   D at   89  2   RLX: 0.305
+       a =  0.000      CL =  0.2597
+      Cm = -0.0967     CD =  0.01621   =>   CDf =  0.01270    CDp =  0.00352
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+ idif Ue xi dudx           1  0.17464381      2.38513947E-03   73.221634    
+ Uenew xinew           2  2.79143788E-02  3.81231308E-04
+
+   5   rms: 0.2510E+00   max: 0.1273E+01   D at   92  2   RLX: 0.620
+       a =  0.000      CL =  0.1317
+      Cm = -0.0713     CD =  0.02411   =>   CDf =  0.01258    CDp =  0.01153
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   6   rms: 0.1338E+00   max: 0.6512E+00   D at   91  2
+       a =  0.000      CL =  0.0120
+      Cm = -0.0500     CD =  0.03469   =>   CDf =  0.01200    CDp =  0.02269
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   7   rms: 0.1569E-01   max: 0.1256E+00   D at   92  2
+       a =  0.000      CL =  0.0054
+      Cm = -0.0490     CD =  0.03558   =>   CDf =  0.01106    CDp =  0.02452
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   8   rms: 0.1793E-02   max: 0.8554E-02   D at   45  2
+       a =  0.000      CL =  0.0053
+      Cm = -0.0490     CD =  0.03550   =>   CDf =  0.01086    CDp =  0.02464
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   9   rms: 0.3547E-04   max: 0.1910E-03   D at   46  2
+       a =  0.000      CL =  0.0053
+      Cm = -0.0490     CD =  0.03550   =>   CDf =  0.01084    CDp =  0.02466
+ plradd ia,ip,cpol            1           0  1.43827572E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   1   rms: 0.9038E-01   max: -.2386E+00   n at   72  2   RLX: 0.957
+       a =  0.500      CL =  0.0459
+      Cm = -0.0505     CD =  0.03755   =>   CDf =  0.01084    CDp =  0.02671
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   2   rms: 0.1631E-01   max: 0.7096E-01   D at   41  2
+       a =  0.500      CL =  0.0446
+      Cm = -0.0500     CD =  0.03756   =>   CDf =  0.01185    CDp =  0.02571
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   3   rms: 0.1713E-02   max: 0.9971E-02   D at   41  2
+       a =  0.500      CL =  0.0443
+      Cm = -0.0500     CD =  0.03755   =>   CDf =  0.01171    CDp =  0.02585
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   4   rms: 0.2801E-04   max: 0.1782E-03   D at   41  2
+       a =  0.500      CL =  0.0443
+      Cm = -0.0500     CD =  0.03755   =>   CDf =  0.01169    CDp =  0.02586
+ plradd ia,ip,cpol            2           0  1.74372904E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2 forced transition at x/c =  1.0000   82
+
+   1   rms: 0.7014E-01   max: -.1220E+00   C at   82  2   RLX: 0.910
+       a =  1.000      CL =  0.0782
+      Cm = -0.0507     CD =  0.03970   =>   CDf =  0.01163    CDp =  0.02808
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   2   rms: 0.8056E-02   max: -.6920E-01   T at    2  1
+       a =  1.000      CL =  0.0807
+      Cm = -0.0507     CD =  0.03981   =>   CDf =  0.01226    CDp =  0.02754
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   3   rms: 0.3497E-03   max: -.4329E-02   D at    3  1
+       a =  1.000      CL =  0.0806
+      Cm = -0.0507     CD =  0.03978   =>   CDf =  0.01227    CDp =  0.02751
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   4   rms: 0.3035E-05   max: 0.3611E-04   D at    4  1
+       a =  1.000      CL =  0.0806
+      Cm = -0.0507     CD =  0.03978   =>   CDf =  0.01227    CDp =  0.02751
+ plradd ia,ip,cpol            3           0  1.74372904E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   1   rms: 0.6628E-01   max: -.1049E+00   C at   81  2   RLX: 0.870
+       a =  1.500      CL =  0.1116
+      Cm = -0.0512     CD =  0.04201   =>   CDf =  0.01228    CDp =  0.02973
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   2   rms: 0.8512E-02   max: 0.1604E-01   D at   93  2
+       a =  1.500      CL =  0.1157
+      Cm = -0.0513     CD =  0.04222   =>   CDf =  0.01267    CDp =  0.02955
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   3   rms: 0.6794E-04   max: 0.4305E-03   D at   42  1
+       a =  1.500      CL =  0.1157
+      Cm = -0.0513     CD =  0.04219   =>   CDf =  0.01271    CDp =  0.02948
+ plradd ia,ip,cpol            4           0  2.08742525E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2 forced transition at x/c =  1.0000   81
+
+   1   rms: 0.6355E-01   max: 0.9887E-01   D at   96  2   RLX: 0.832
+       a =  2.000      CL =  0.1443
+      Cm = -0.0518     CD =  0.04449   =>   CDf =  0.01260    CDp =  0.03189
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   2   rms: 0.1140E-01   max: -.6640E-01   D at    2  1
+       a =  2.000      CL =  0.1498
+      Cm = -0.0519     CD =  0.04482   =>   CDf =  0.01302    CDp =  0.03180
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   3   rms: 0.1695E-03   max: -.1589E-02   D at    4  1
+       a =  2.000      CL =  0.1498
+      Cm = -0.0519     CD =  0.04477   =>   CDf =  0.01306    CDp =  0.03171
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   4   rms: 0.1401E-05   max: 0.1079E-04   D at    4  1
+       a =  2.000      CL =  0.1498
+      Cm = -0.0519     CD =  0.04477   =>   CDf =  0.01306    CDp =  0.03171
+ plradd ia,ip,cpol            5           0  2.47554779E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   1   rms: 0.6206E-01   max: 0.9947E-01   D at   96  2   RLX: 0.796
+       a =  2.500      CL =  0.1764
+      Cm = -0.0525     CD =  0.04712   =>   CDf =  0.01306    CDp =  0.03406
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   2   rms: 0.1244E-01   max: 0.2191E-01   D at   93  2
+       a =  2.500      CL =  0.1830
+      Cm = -0.0526     CD =  0.04759   =>   CDf =  0.01329    CDp =  0.03431
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   3   rms: 0.1213E-03   max: 0.8594E-03   D at   93  2
+       a =  2.500      CL =  0.1830
+      Cm = -0.0526     CD =  0.04753   =>   CDf =  0.01333    CDp =  0.03421
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   4   rms: 0.1291E-05   max: -.1306E-04   C at   80  2
+       a =  2.500      CL =  0.1830
+      Cm = -0.0526     CD =  0.04753   =>   CDf =  0.01333    CDp =  0.03421
+ plradd ia,ip,cpol            6           0  0.19626428    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2 forced transition at x/c =  1.0000   80
+
+   1   rms: 0.6027E-01   max: 0.1009E+00   D at   96  2   RLX: 0.762
+       a =  3.000      CL =  0.2078
+      Cm = -0.0532     CD =  0.04995   =>   CDf =  0.01317    CDp =  0.03679
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   2   rms: 0.1469E-01   max: 0.2416E-01   D at   92  2
+       a =  3.000      CL =  0.2153
+      Cm = -0.0533     CD =  0.05056   =>   CDf =  0.01350    CDp =  0.03706
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   3   rms: 0.2698E-03   max: -.2859E-02   D at    4  1
+       a =  3.000      CL =  0.2153
+      Cm = -0.0534     CD =  0.05048   =>   CDf =  0.01354    CDp =  0.03694
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   4   rms: 0.1687E-05   max: -.2314E-04   C at   79  2
+       a =  3.000      CL =  0.2153
+      Cm = -0.0534     CD =  0.05048   =>   CDf =  0.01354    CDp =  0.03694
+ plradd ia,ip,cpol            7           0  0.18175080    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   1   rms: 0.5913E-01   max: 0.1009E+00   D at   95  2   RLX: 0.730
+       a =  3.500      CL =  0.2384
+      Cm = -0.0539     CD =  0.05297   =>   CDf =  0.01355    CDp =  0.03942
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   2   rms: 0.1583E-01   max: 0.2780E-01   D at   92  2
+       a =  3.500      CL =  0.2467
+      Cm = -0.0541     CD =  0.05373   =>   CDf =  0.01367    CDp =  0.04006
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   3   rms: 0.2055E-03   max: 0.1409E-02   D at   92  2
+       a =  3.500      CL =  0.2467
+      Cm = -0.0541     CD =  0.05363   =>   CDf =  0.01370    CDp =  0.03993
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   4   rms: 0.1725E-05   max: -.3023E-04   C at   79  2
+       a =  3.500      CL =  0.2467
+      Cm = -0.0541     CD =  0.05363   =>   CDf =  0.01369    CDp =  0.03993
+ plradd ia,ip,cpol            8           0  0.16740775    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   83
+ Side 2 forced transition at x/c =  1.0000   79
+
+   1   rms: 0.5819E-01   max: 0.1013E+00   D at   96  2   RLX: 0.700
+       a =  4.000      CL =  0.2682
+      Cm = -0.0547     CD =  0.05619   =>   CDf =  0.01348    CDp =  0.04271
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   2   rms: 0.1751E-01   max: 0.3085E-01   D at   92  2
+       a =  4.000      CL =  0.2771
+      Cm = -0.0549     CD =  0.05711   =>   CDf =  0.01379    CDp =  0.04332
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   3   rms: 0.3373E-03   max: -.2938E-02   D at    4  1
+       a =  4.000      CL =  0.2771
+      Cm = -0.0550     CD =  0.05698   =>   CDf =  0.01380    CDp =  0.04317
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   4   rms: 0.2086E-05   max: -.3558E-04   C at   78  2
+       a =  4.000      CL =  0.2771
+      Cm = -0.0550     CD =  0.05698   =>   CDf =  0.01380    CDp =  0.04318
+ plradd ia,ip,cpol            9           0  0.15326613    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   1   rms: 0.5734E-01   max: 0.1020E+00   D at   95  2   RLX: 0.672
+       a =  4.500      CL =  0.2971
+      Cm = -0.0555     CD =  0.05959   =>   CDf =  0.01381    CDp =  0.04578
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   2   rms: 0.1868E-01   max: 0.3435E-01   D at   95  2
+       a =  4.500      CL =  0.3066
+      Cm = -0.0558     CD =  0.06068   =>   CDf =  0.01386    CDp =  0.04682
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   3   rms: 0.3233E-03   max: 0.2700E-02   D at   92  2
+       a =  4.500      CL =  0.3066
+      Cm = -0.0559     CD =  0.06055   =>   CDf =  0.01387    CDp =  0.04668
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   4   rms: 0.3504E-05   max: -.6306E-04   C at   78  2
+       a =  4.500      CL =  0.3066
+      Cm = -0.0559     CD =  0.06055   =>   CDf =  0.01387    CDp =  0.04668
+ plradd ia,ip,cpol           10           0  0.13936682    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   84
+ Side 2 forced transition at x/c =  1.0000   78
+
+   1   rms: 0.5651E-01   max: 0.1015E+00   D at   95  2   RLX: 0.645
+       a =  5.000      CL =  0.3252
+      Cm = -0.0565     CD =  0.06322   =>   CDf =  0.01360    CDp =  0.04962
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   2   rms: 0.2045E-01   max: 0.3753E-01   D at   95  2
+       a =  5.000      CL =  0.3352
+      Cm = -0.0568     CD =  0.06451   =>   CDf =  0.01390    CDp =  0.05061
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   3   rms: 0.8955E-03   max: -.1080E-01   D at    4  1
+       a =  5.000      CL =  0.3351
+      Cm = -0.0568     CD =  0.06434   =>   CDf =  0.01389    CDp =  0.05045
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   4   rms: 0.4117E-05   max: -.4417E-04   D at    4  1
+       a =  5.000      CL =  0.3351
+      Cm = -0.0568     CD =  0.06434   =>   CDf =  0.01389    CDp =  0.05045
+ plradd ia,ip,cpol           11           0  0.12576500    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   1   rms: 0.5555E-01   max: 0.1014E+00   D at   95  2   RLX: 0.619
+       a =  5.500      CL =  0.3522
+      Cm = -0.0575     CD =  0.06710   =>   CDf =  0.01390    CDp =  0.05320
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   2   rms: 0.2096E-01   max: 0.4060E-01   D at   95  2
+       a =  5.500      CL =  0.3626
+      Cm = -0.0579     CD =  0.06858   =>   CDf =  0.01390    CDp =  0.05468
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   3   rms: 0.4414E-03   max: 0.3027E-02   D at   92  2
+       a =  5.500      CL =  0.3625
+      Cm = -0.0579     CD =  0.06837   =>   CDf =  0.01388    CDp =  0.05448
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   4   rms: 0.3474E-05   max: -.6027E-04   C at   77  2
+       a =  5.500      CL =  0.3625
+      Cm = -0.0579     CD =  0.06836   =>   CDf =  0.01388    CDp =  0.05448
+ plradd ia,ip,cpol           12           0  0.12576500    
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   1   rms: 0.5460E-01   max: 0.1021E+00   D at   95  2   RLX: 0.594
+       a =  6.000      CL =  0.3784
+      Cm = -0.0586     CD =  0.07120   =>   CDf =  0.01389    CDp =  0.05731
+
+ Side 1 forced transition at x/c =  1.0000   85
+ Side 2 forced transition at x/c =  1.0000   77
+
+   2   rms: 0.2194E-01   max: 0.4342E-01   D at   95  2
+       a =  6.000      CL =  0.3891
+      Cm = -0.0591     CD =  0.07289   =>   CDf =  0.01353    CDp =  0.05936
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   3   rms: 0.6241E-03   max: 0.4142E-02   D at   91  2
+       a =  6.000      CL =  0.3890
+      Cm = -0.0591     CD =  0.07264   =>   CDf =  0.01383    CDp =  0.05881
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   4   rms: 0.3221E-03   max: -.4250E-02   D at    4  1
+       a =  6.000      CL =  0.3890
+      Cm = -0.0591     CD =  0.07264   =>   CDf =  0.01383    CDp =  0.05881
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   5   rms: 0.1802E-05   max: 0.1985E-04   D at    4  1
+       a =  6.000      CL =  0.3890
+      Cm = -0.0591     CD =  0.07264   =>   CDf =  0.01383    CDp =  0.05881
+ plradd ia,ip,cpol           13           0  9.97788012E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   1   rms: 0.5367E-01   max: 0.1018E+00   D at   94  2   RLX: 0.571
+       a =  6.500      CL =  0.4037
+      Cm = -0.0598     CD =  0.07553   =>   CDf =  0.01384    CDp =  0.06169
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   2   rms: 0.2283E-01   max: 0.4540E-01   D at   95  2
+       a =  6.500      CL =  0.4147
+      Cm = -0.0604     CD =  0.07745   =>   CDf =  0.01380    CDp =  0.06365
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   3   rms: 0.6794E-03   max: 0.5438E-02   D at   91  2
+       a =  6.500      CL =  0.4144
+      Cm = -0.0604     CD =  0.07717   =>   CDf =  0.01376    CDp =  0.06341
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   4   rms: 0.3749E-05   max: 0.2796E-04   D at   91  2
+       a =  6.500      CL =  0.4144
+      Cm = -0.0604     CD =  0.07717   =>   CDf =  0.01376    CDp =  0.06341
+ plradd ia,ip,cpol           14           0  8.76228288E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   1   rms: 0.5275E-01   max: 0.1010E+00   D at   94  2   RLX: 0.549
+       a =  7.000      CL =  0.4281
+      Cm = -0.0611     CD =  0.08013   =>   CDf =  0.01377    CDp =  0.06637
+
+ Side 1 forced transition at x/c =  1.0000   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   2   rms: 0.2360E-01   max: 0.4897E-01   D at   95  2
+       a =  7.000      CL =  0.4391
+      Cm = -0.0618     CD =  0.08229   =>   CDf =  0.01372    CDp =  0.06857
+
+ Side 1  free  transition at x/c =  0.9956   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   3   rms: 0.1191E-01   max: -.1328E+00   D at   86  1
+       a =  7.000      CL =  0.4454
+      Cm = -0.0631     CD =  0.08246   =>   CDf =  0.01366    CDp =  0.06880
+
+ Side 1  free  transition at x/c =  0.9964   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   4   rms: 0.1210E-02   max: 0.8052E-02   T at   86  1
+       a =  7.000      CL =  0.4451
+      Cm = -0.0631     CD =  0.08248   =>   CDf =  0.01364    CDp =  0.06884
+
+ Side 1  free  transition at x/c =  0.9962   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   5   rms: 0.9441E-05   max: 0.1093E-03   D at   91  2
+       a =  7.000      CL =  0.4451
+      Cm = -0.0631     CD =  0.08247   =>   CDf =  0.01364    CDp =  0.06883
+ plradd ia,ip,cpol           15           0  7.62185007E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9962   86
+ Side 2 forced transition at x/c =  1.0000   76
+
+   1   rms: 0.1253E+00   max: 0.1184E+01   T at   86  1   RLX: 0.573
+       a =  7.500      CL =  0.4973
+      Cm = -0.0716     CD =  0.08910   =>   CDf =  0.01326    CDp =  0.07585
+
+ Side 1  free  transition at x/c =  0.9839   86
+ Side 2 forced transition at x/c =  1.0000   75
+
+   2   rms: 0.6703E-01   max: 0.1046E+01   T at   86  1
+       a =  7.500      CL =  0.5256
+      Cm = -0.0762     CD =  0.09369   =>   CDf =  0.01355    CDp =  0.08014
+
+ Side 1  free  transition at x/c =  0.9691   84
+ Side 2 forced transition at x/c =  1.0000   75
+
+   3   rms: 0.3371E-01   max: -.2923E+00   D at   85  1
+       a =  7.500      CL =  0.5025
+      Cm = -0.0716     CD =  0.09043   =>   CDf =  0.01342    CDp =  0.07700
+
+ Side 1  free  transition at x/c =  0.9647   84
+ Side 2 forced transition at x/c =  1.0000   75
+
+   4   rms: 0.4442E-02   max: -.6485E-01   D at   84  1
+       a =  7.500      CL =  0.5014
+      Cm = -0.0714     CD =  0.09021   =>   CDf =  0.01343    CDp =  0.07678
+
+ Side 1  free  transition at x/c =  0.9646   84
+ Side 2 forced transition at x/c =  1.0000   75
+
+   5   rms: 0.1937E-03   max: -.2975E-02   D at   84  1
+       a =  7.500      CL =  0.5015
+      Cm = -0.0714     CD =  0.09025   =>   CDf =  0.01342    CDp =  0.07683
+
+ Side 1  free  transition at x/c =  0.9646   84
+ Side 2 forced transition at x/c =  1.0000   75
+
+   6   rms: 0.5549E-05   max: -.5978E-04   T at   84  1
+       a =  7.500      CL =  0.5015
+      Cm = -0.0714     CD =  0.09025   =>   CDf =  0.01342    CDp =  0.07683
+ plradd ia,ip,cpol           16           0  5.62467128E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9646   84
+ Side 2 forced transition at x/c =  1.0000   75
+
+   1   rms: 0.1081E+00   max: 0.1614E+01   T at   84  1   RLX: 0.548
+       a =  8.000      CL =  0.5309
+      Cm = -0.0756     CD =  0.09468   =>   CDf =  0.01343    CDp =  0.08125
+
+ Side 1  free  transition at x/c =  0.9449   83
+ Side 2 forced transition at x/c =  1.0000   75
+
+   2   rms: 0.5363E-01   max: 0.8763E+00   T at   83  1
+       a =  8.000      CL =  0.5607
+      Cm = -0.0798     CD =  0.09882   =>   CDf =  0.01287    CDp =  0.08595
+
+ Side 1  free  transition at x/c =  0.9311   83
+ Side 2 forced transition at x/c =  1.0000   74
+
+   3   rms: 0.1950E-01   max: -.2577E+00   D at   83  1
+       a =  8.000      CL =  0.5498
+      Cm = -0.0777     CD =  0.09755   =>   CDf =  0.01317    CDp =  0.08438
+
+ Side 1  free  transition at x/c =  0.9284   83
+ Side 2 forced transition at x/c =  1.0000   74
+
+   4   rms: 0.5712E-02   max: -.4510E-01   D at   83  1
+       a =  8.000      CL =  0.5518
+      Cm = -0.0780     CD =  0.09780   =>   CDf =  0.01318    CDp =  0.08463
+
+ Side 1  free  transition at x/c =  0.9291   83
+ Side 2 forced transition at x/c =  1.0000   74
+
+   5   rms: 0.2415E-03   max: -.2537E-02   T at   83  1
+       a =  8.000      CL =  0.5519
+      Cm = -0.0781     CD =  0.09790   =>   CDf =  0.01318    CDp =  0.08473
+
+ Side 1  free  transition at x/c =  0.9292   83
+ Side 2 forced transition at x/c =  1.0000   74
+
+   6   rms: 0.5266E-05   max: 0.5677E-04   D at    4  1
+       a =  8.000      CL =  0.5519
+      Cm = -0.0781     CD =  0.09790   =>   CDf =  0.01318    CDp =  0.08473
+ plradd ia,ip,cpol           17           0  4.05482315E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9292   83
+ Side 2 forced transition at x/c =  1.0000   74
+
+   1   rms: 0.1445E+00   max: 0.1278E+01   T at   83  1   RLX: 0.576
+       a =  8.500      CL =  0.6133
+      Cm = -0.0878     CD =  0.10701   =>   CDf =  0.01319    CDp =  0.09383
+
+ Side 1  free  transition at x/c =  0.9161   82
+ Side 2 forced transition at x/c =  1.0000   74
+
+   2   rms: 0.7637E-01   max: 0.1204E+01   T at   82  1
+       a =  8.500      CL =  0.5778
+      Cm = -0.0799     CD =  0.10580   =>   CDf =  0.01303    CDp =  0.09277
+
+ Side 1  free  transition at x/c =  0.8907   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   3   rms: 0.2015E-01   max: -.3817E+00   D at   81  1
+       a =  8.500      CL =  0.5858
+      Cm = -0.0814     CD =  0.10387   =>   CDf =  0.01295    CDp =  0.09092
+
+ Side 1  free  transition at x/c =  0.8938   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   4   rms: 0.7979E-02   max: -.5623E-01   T at   80  1
+       a =  8.500      CL =  0.5935
+      Cm = -0.0828     CD =  0.10527   =>   CDf =  0.01294    CDp =  0.09232
+
+ Side 1  free  transition at x/c =  0.8942   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   5   rms: 0.6651E-03   max: -.1382E-01   D at   80  1
+       a =  8.500      CL =  0.5934
+      Cm = -0.0827     CD =  0.10525   =>   CDf =  0.01295    CDp =  0.09231
+
+ Side 1  free  transition at x/c =  0.8944   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   6   rms: 0.1524E-03   max: -.9442E-03   D at   89  2
+       a =  8.500      CL =  0.5936
+      Cm = -0.0828     CD =  0.10528   =>   CDf =  0.01295    CDp =  0.09234
+
+ Side 1  free  transition at x/c =  0.8944   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   7   rms: 0.5749E-05   max: -.3651E-04   T at   80  1
+       a =  8.500      CL =  0.5936
+      Cm = -0.0828     CD =  0.10529   =>   CDf =  0.01295    CDp =  0.09234
+ plradd ia,ip,cpol           18           0  2.87920907E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.8944   80
+ Side 2 forced transition at x/c =  1.0000   74
+
+   1   rms: 0.1048E+00   max: 0.1446E+01   T at   80  1   RLX: 0.474
+       a =  9.000      CL =  0.5634
+      Cm = -0.0763     CD =  0.10370   =>   CDf =  0.01296    CDp =  0.09074
+
+ Side 1  free  transition at x/c =  0.8683   79
+ Side 2 forced transition at x/c =  1.0000   74
+
+   2   rms: 0.7020E-01   max: 0.7423E+00   T at   79  1
+       a =  9.000      CL =  0.6115
+      Cm = -0.0831     CD =  0.10940   =>   CDf =  0.01290    CDp =  0.09650
+
+ Side 1  free  transition at x/c =  0.8542   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   3   rms: 0.1360E-01   max: -.2372E+00   D at   78  1
+       a =  9.000      CL =  0.6205
+      Cm = -0.0846     CD =  0.11068   =>   CDf =  0.01226    CDp =  0.09842
+
+ Side 1  free  transition at x/c =  0.8564   79
+ Side 2 forced transition at x/c =  1.0000   73
+ idif Ue xi dudx           1  0.13736337      2.32994556E-03   58.955616    
+ Uenew xinew           2  1.52508845E-03  2.58684158E-05
+
+   4   rms: 0.9744E-02   max: -.1695E+00   T at    2  1
+       a =  9.000      CL =  0.6186
+      Cm = -0.0843     CD =  0.11087   =>   CDf =  0.01316    CDp =  0.09771
+
+ Side 1  free  transition at x/c =  0.8562   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   5   rms: 0.3055E-02   max: 0.4432E-01   D at    2  2
+       a =  9.000      CL =  0.6185
+      Cm = -0.0842     CD =  0.11078   =>   CDf =  0.01271    CDp =  0.09807
+
+ Side 1  free  transition at x/c =  0.8561   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   6   rms: 0.1813E-02   max: 0.2457E-01   D at    4  2
+       a =  9.000      CL =  0.6184
+      Cm = -0.0842     CD =  0.11078   =>   CDf =  0.01271    CDp =  0.09807
+
+ Side 1  free  transition at x/c =  0.8561   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   7   rms: 0.1598E-03   max: 0.1867E-02   D at    3  2
+       a =  9.000      CL =  0.6184
+      Cm = -0.0842     CD =  0.11078   =>   CDf =  0.01271    CDp =  0.09807
+
+ Side 1  free  transition at x/c =  0.8561   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   8   rms: 0.3116E-04   max: -.4397E-03   D at    3  2
+       a =  9.000      CL =  0.6184
+      Cm = -0.0842     CD =  0.11078   =>   CDf =  0.01271    CDp =  0.09807
+ plradd ia,ip,cpol           19           0  2.41144635E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.8561   78
+ Side 2 forced transition at x/c =  1.0000   74
+
+   1   rms: 0.3646E+00   max: -.6622E+01   T at    2  2   RLX: 0.076
+       a =  9.500      CL =  0.6201
+      Cm = -0.0844     CD =  0.11128   =>   CDf =  0.01226    CDp =  0.09902
+
+ Side 1  free  transition at x/c =  0.8523   79
+ Side 2 forced transition at x/c =  1.0000   73
+
+   2   rms: 0.1362E+00   max: 0.1528E+01   T at   79  1   RLX: 0.982
+       a =  9.500      CL =  0.6967
+      Cm = -0.0946     CD =  0.12281   =>   CDf =  0.01268    CDp =  0.11013
+
+ Side 1  free  transition at x/c =  0.8248   77
+ Side 2 forced transition at x/c =  1.0000   73
+
+   3   rms: 0.6402E-01   max: -.3702E+00   D at   78  1
+       a =  9.500      CL =  0.6477
+      Cm = -0.0865     CD =  0.11875   =>   CDf =  0.01236    CDp =  0.10639
+
+ Side 1  free  transition at x/c =  0.8156   77
+ Side 2 forced transition at x/c =  1.0000   73
+
+   4   rms: 0.1716E-01   max: -.1577E+00   D at   77  1
+       a =  9.500      CL =  0.6565
+      Cm = -0.0878     CD =  0.11775   =>   CDf =  0.01245    CDp =  0.10530
+
+ Side 1  free  transition at x/c =  0.8165   77
+ Side 2 forced transition at x/c =  1.0000   73
+
+   5   rms: 0.2114E-02   max: -.1609E-01   T at   77  1
+       a =  9.500      CL =  0.6580
+      Cm = -0.0880     CD =  0.11845   =>   CDf =  0.01242    CDp =  0.10603
+
+ Side 1  free  transition at x/c =  0.8168   77
+ Side 2 forced transition at x/c =  1.0000   73
+
+   6   rms: 0.5804E-04   max: -.2459E-03   D at   94  2
+       a =  9.500      CL =  0.6580
+      Cm = -0.0880     CD =  0.11845   =>   CDf =  0.01242    CDp =  0.10603
+ plradd ia,ip,cpol           20           0  2.00817343E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.8168   77
+ Side 2 forced transition at x/c =  1.0000   73
+
+   1   rms: 0.1988E+00   max: 0.1841E+01   T at   77  1   RLX: 0.553
+       a = 10.000      CL =  0.7362
+      Cm = -0.0993     CD =  0.13084   =>   CDf =  0.01195    CDp =  0.11889
+
+ Side 1  free  transition at x/c =  0.8002   77
+ Side 2 forced transition at x/c =  1.0000   72
+
+   2   rms: 0.9625E-01   max: 0.1428E+01   T at   77  1
+       a = 10.000      CL =  0.7135
+      Cm = -0.0938     CD =  0.13287   =>   CDf =  0.01211    CDp =  0.12076
+
+ Side 1  free  transition at x/c =  0.7794   75
+ Side 2 forced transition at x/c =  1.0000   72
+ idif Ue xi dudx           1  0.14143364      2.70986557E-03   52.192123    
+ Uenew xinew           2  1.37936994E-02  2.64286995E-04
+
+   3   rms: 0.4772E-01   max: -.3693E+00   D at   76  1
+       a = 10.000      CL =  0.6830
+      Cm = -0.0894     CD =  0.12656   =>   CDf =  0.01257    CDp =  0.11399
+
+ Side 1  free  transition at x/c =  0.7792   74
+ Side 2 forced transition at x/c =  1.0000   73
+
+   4   rms: 0.3957E-02   max: -.4075E-01   D at    2  2
+       a = 10.000      CL =  0.6817
+      Cm = -0.0893     CD =  0.12491   =>   CDf =  0.01218    CDp =  0.11273
+
+ Side 1  free  transition at x/c =  0.7792   74
+ Side 2 forced transition at x/c =  1.0000   73
+
+   5   rms: 0.1125E-02   max: 0.1462E-01   D at    4  2
+       a = 10.000      CL =  0.6816
+      Cm = -0.0893     CD =  0.12487   =>   CDf =  0.01218    CDp =  0.11270
+
+ Side 1  free  transition at x/c =  0.7792   74
+ Side 2 forced transition at x/c =  1.0000   73
+
+   6   rms: 0.5140E-05   max: 0.4853E-04   T at   74  1
+       a = 10.000      CL =  0.6816
+      Cm = -0.0893     CD =  0.12487   =>   CDf =  0.01218    CDp =  0.11270
+ plradd ia,ip,cpol           21           0  1.65951904E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.7792   74
+ Side 2 forced transition at x/c =  1.0000   73
+
+   1   rms: 0.1028E+00   max: 0.1951E+01   T at   74  1   RLX: 0.445
+       a = 10.500      CL =  0.6627
+      Cm = -0.0855     CD =  0.12461   =>   CDf =  0.01219    CDp =  0.11243
+
+ Side 1  free  transition at x/c =  0.7578   73
+ Side 2 forced transition at x/c =  1.0000   73
+
+   2   rms: 0.5763E-01   max: 0.8759E+00   T at   73  1
+       a = 10.500      CL =  0.6929
+      Cm = -0.0888     CD =  0.12771   =>   CDf =  0.01168    CDp =  0.11603
+
+ Side 1  free  transition at x/c =  0.7367   73
+ Side 2 forced transition at x/c =  1.0000   72
+
+   3   rms: 0.2577E-01   max: -.3324E+00   D at   73  1
+       a = 10.500      CL =  0.7064
+      Cm = -0.0904     CD =  0.12988   =>   CDf =  0.01195    CDp =  0.11793
+
+ Side 1  free  transition at x/c =  0.7366   73
+ Side 2 forced transition at x/c =  1.0000   72
+
+   4   rms: 0.4901E-02   max: -.3142E-01   D at   88  2
+       a = 10.500      CL =  0.7112
+      Cm = -0.0912     CD =  0.13191   =>   CDf =  0.01189    CDp =  0.12002
+
+ Side 1  free  transition at x/c =  0.7366   73
+ Side 2 forced transition at x/c =  1.0000   72
+
+   5   rms: 0.2057E-03   max: -.1645E-02   D at   88  2
+       a = 10.500      CL =  0.7114
+      Cm = -0.0912     CD =  0.13199   =>   CDf =  0.01188    CDp =  0.12011
+
+ Side 1  free  transition at x/c =  0.7366   73
+ Side 2 forced transition at x/c =  1.0000   72
+
+   6   rms: 0.6622E-05   max: -.4606E-04   D at   88  2
+       a = 10.500      CL =  0.7114
+      Cm = -0.0912     CD =  0.13200   =>   CDf =  0.01188    CDp =  0.12012
+ plradd ia,ip,cpol           22           0  1.35729797E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.7366   73
+ Side 2 forced transition at x/c =  1.0000   72
+
+   1   rms: 0.2421E+00   max: 0.2518E+01   T at   73  1   RLX: 0.528
+       a = 11.000      CL =  0.7967
+      Cm = -0.1016     CD =  0.14506   =>   CDf =  0.01189    CDp =  0.13317
+
+ Side 1  free  transition at x/c =  0.7163   71
+ Side 2 forced transition at x/c =  1.0000   72
+
+   2   rms: 0.1168E+00   max: 0.5030E+00   D at   73  1
+       a = 11.000      CL =  0.6970
+      Cm = -0.0877     CD =  0.14338   =>   CDf =  0.01153    CDp =  0.13186
+
+ Side 1  free  transition at x/c =  0.6961   70
+ Side 2 forced transition at x/c =  1.0000   72
+
+   3   rms: 0.3643E-01   max: -.2564E+00   D at   71  1
+       a = 11.000      CL =  0.7232
+      Cm = -0.0908     CD =  0.13532   =>   CDf =  0.01177    CDp =  0.12355
+
+ Side 1  free  transition at x/c =  0.6979   70
+ Side 2 forced transition at x/c =  1.0000   72
+
+   4   rms: 0.8212E-02   max: -.4243E-01   D at   88  2
+       a = 11.000      CL =  0.7318
+      Cm = -0.0920     CD =  0.13875   =>   CDf =  0.01167    CDp =  0.12708
+
+ Side 1  free  transition at x/c =  0.6974   70
+ Side 2 forced transition at x/c =  1.0000   72
+
+   5   rms: 0.1738E-03   max: 0.2296E-02   D at   89  2
+       a = 11.000      CL =  0.7317
+      Cm = -0.0920     CD =  0.13876   =>   CDf =  0.01164    CDp =  0.12712
+
+ Side 1  free  transition at x/c =  0.6974   70
+ Side 2 forced transition at x/c =  1.0000   72
+
+   6   rms: 0.1186E-04   max: -.8947E-04   D at   89  2
+       a = 11.000      CL =  0.7318
+      Cm = -0.0920     CD =  0.13877   =>   CDf =  0.01164    CDp =  0.12713
+ plradd ia,ip,cpol           23           0  1.09499348E-02
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.6974   70
+ Side 2 forced transition at x/c =  1.0000   72
+
+   1   rms: 0.9991E-01   max: 0.2008E+01   T at   70  1   RLX: 0.424
+       a = 11.500      CL =  0.7180
+      Cm = -0.0897     CD =  0.13928   =>   CDf =  0.01165    CDp =  0.12763
+
+ Side 1  free  transition at x/c =  0.6783   69
+ Side 2 forced transition at x/c =  1.0000   72
+
+   2   rms: 0.5154E-01   max: 0.8897E+00   T at   69  1
+       a = 11.500      CL =  0.7348
+      Cm = -0.0910     CD =  0.14039   =>   CDf =  0.01162    CDp =  0.12876
+
+ Side 1  free  transition at x/c =  0.6550   68
+ Side 2 forced transition at x/c =  1.0000   72
+
+   3   rms: 0.3589E-01   max: -.3573E+00   D at   68  1
+       a = 11.500      CL =  0.7515
+      Cm = -0.0923     CD =  0.14201   =>   CDf =  0.01147    CDp =  0.13054
+
+ Side 1  free  transition at x/c =  0.6537   68
+ Side 2 forced transition at x/c =  1.0000   72
+
+   4   rms: 0.2488E-01   max: 0.1542E+00   T at   68  1
+       a = 11.500      CL =  0.7735
+      Cm = -0.0949     CD =  0.14796   =>   CDf =  0.01091    CDp =  0.13705
+
+ Side 1  free  transition at x/c =  0.6519   68
+ Side 2 forced transition at x/c =  1.0000   71
+
+   5   rms: 0.8533E-02   max: 0.4843E-01   D at   69  1
+       a = 11.500      CL =  0.7685
+      Cm = -0.0945     CD =  0.14862   =>   CDf =  0.01130    CDp =  0.13732
+
+ Side 1  free  transition at x/c =  0.6525   68
+ Side 2 forced transition at x/c =  1.0000   71
+
+   6   rms: 0.2661E-02   max: -.3349E-01   D at    4  1
+       a = 11.500      CL =  0.7683
+      Cm = -0.0944     CD =  0.14785   =>   CDf =  0.01132    CDp =  0.13653
+
+ Side 1  free  transition at x/c =  0.6525   68
+ Side 2 forced transition at x/c =  1.0000   71
+
+   7   rms: 0.2192E-04   max: -.2208E-03   D at    7  1
+       a = 11.500      CL =  0.7683
+      Cm = -0.0944     CD =  0.14785   =>   CDf =  0.01132    CDp =  0.13653
+ plradd ia,ip,cpol           24           0  8.67495406E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.6525   68
+ Side 2 forced transition at x/c =  1.0000   71
+
+   1   rms: 0.9260E-01   max: 0.8905E+00   T at   68  1   RLX: 0.407
+       a = 12.000      CL =  0.7433
+      Cm = -0.0920     CD =  0.14796   =>   CDf =  0.01133    CDp =  0.13663
+
+ Side 1  free  transition at x/c =  0.6361   67
+ Side 2 forced transition at x/c =  1.0000   71
+
+   2   rms: 0.4859E-01   max: 0.5340E+00   T at   67  1
+       a = 12.000      CL =  0.7482
+      Cm = -0.0921     CD =  0.14502   =>   CDf =  0.01136    CDp =  0.13366
+
+ Side 1  free  transition at x/c =  0.6143   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   3   rms: 0.4232E-01   max: -.2874E+00   D at   68  1
+       a = 12.000      CL =  0.7619
+      Cm = -0.0924     CD =  0.14633   =>   CDf =  0.01126    CDp =  0.13507
+
+ Side 1  free  transition at x/c =  0.6165   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   4   rms: 0.1315E-01   max: 0.8555E-01   T at   66  1
+       a = 12.000      CL =  0.7733
+      Cm = -0.0938     CD =  0.15273   =>   CDf =  0.01119    CDp =  0.14154
+
+ Side 1  free  transition at x/c =  0.6144   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   5   rms: 0.1293E-02   max: -.9592E-02   D at   66  1
+       a = 12.000      CL =  0.7739
+      Cm = -0.0938     CD =  0.15279   =>   CDf =  0.01114    CDp =  0.14165
+
+ Side 1  free  transition at x/c =  0.6144   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   6   rms: 0.1894E-03   max: 0.1538E-02   T at   66  1
+       a = 12.000      CL =  0.7740
+      Cm = -0.0938     CD =  0.15295   =>   CDf =  0.01114    CDp =  0.14181
+
+ Side 1  free  transition at x/c =  0.6143   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   7   rms: 0.2651E-05   max: -.1953E-04   D at   88  2
+       a = 12.000      CL =  0.7740
+      Cm = -0.0938     CD =  0.15295   =>   CDf =  0.01114    CDp =  0.14182
+ plradd ia,ip,cpol           25           0  8.67495406E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.6143   66
+ Side 2 forced transition at x/c =  1.0000   71
+
+   1   rms: 0.9915E-01   max: 0.2145E+01   T at   66  1   RLX: 0.408
+       a = 12.500      CL =  0.7719
+      Cm = -0.0932     CD =  0.15488   =>   CDf =  0.01115    CDp =  0.14374
+
+ Side 1  free  transition at x/c =  0.5971   65
+ Side 2 forced transition at x/c =  1.0000   71
+
+   2   rms: 0.4578E-01   max: 0.8848E+00   T at   65  1
+       a = 12.500      CL =  0.7784
+      Cm = -0.0938     CD =  0.15589   =>   CDf =  0.01110    CDp =  0.14480
+
+ Side 1  free  transition at x/c =  0.5748   64
+ Side 2 forced transition at x/c =  1.0000   71
+
+   3   rms: 0.3406E-01   max: -.3470E+00   D at   64  1
+       a = 12.500      CL =  0.7892
+      Cm = -0.0939     CD =  0.15482   =>   CDf =  0.01100    CDp =  0.14383
+
+ Side 1  free  transition at x/c =  0.5738   64
+ Side 2 forced transition at x/c =  1.0000   71
+
+   4   rms: 0.2895E-01   max: 0.2583E+00   T at   64  1
+       a = 12.500      CL =  0.8118
+      Cm = -0.0957     CD =  0.16207   =>   CDf =  0.01094    CDp =  0.15113
+
+ Side 1  free  transition at x/c =  0.5704   63
+ Side 2 forced transition at x/c =  1.0000   71
+
+   5   rms: 0.6175E-02   max: 0.4612E-01   D at   64  1
+       a = 12.500      CL =  0.8084
+      Cm = -0.0958     CD =  0.16330   =>   CDf =  0.01085    CDp =  0.15245
+
+ Side 1  free  transition at x/c =  0.5710   63
+ Side 2 forced transition at x/c =  1.0000   71
+
+   6   rms: 0.5075E-03   max: 0.4087E-02   D at   88  2
+       a = 12.500      CL =  0.8083
+      Cm = -0.0957     CD =  0.16259   =>   CDf =  0.01086    CDp =  0.15172
+
+ Side 1  free  transition at x/c =  0.5710   63
+ Side 2 forced transition at x/c =  1.0000   71
+
+   7   rms: 0.6842E-05   max: -.5377E-04   D at   90  2
+       a = 12.500      CL =  0.8083
+      Cm = -0.0957     CD =  0.16258   =>   CDf =  0.01087    CDp =  0.15172
+ plradd ia,ip,cpol           26           0  6.70897076E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5710   63
+ Side 2 forced transition at x/c =  1.0000   71
+
+   1   rms: 0.8354E-01   max: 0.7687E+00   T at   63  1   RLX: 0.387
+       a = 13.000      CL =  0.7890
+      Cm = -0.0948     CD =  0.16317   =>   CDf =  0.01088    CDp =  0.15230
+
+ Side 1  free  transition at x/c =  0.5580   63
+ Side 2 forced transition at x/c =  1.0000   71
+
+   2   rms: 0.1407E+00   max: 0.1979E+01   T at   63  1   RLX: 0.758
+       a = 13.000      CL =  0.8456
+      Cm = -0.0975     CD =  0.17067   =>   CDf =  0.01042    CDp =  0.16024
+
+ Side 1  free  transition at x/c =  0.5393   63
+ Side 2 forced transition at x/c =  1.0000   70
+
+   3   rms: 0.9019E-01   max: 0.1378E+01   T at   63  1
+       a = 13.000      CL =  0.8737
+      Cm = -0.0988     CD =  0.17904   =>   CDf =  0.01058    CDp =  0.16846
+
+ Side 1  free  transition at x/c =  0.5272   62
+ Side 2 forced transition at x/c =  1.0000   70
+ idif Ue xi dudx           1  0.11518154      3.01003456E-03   38.265850    
+ Uenew xinew           2  7.59513862E-03  1.98483467E-04
+
+   4   rms: 0.9761E-01   max: 0.4148E+00   D at   63  1
+       a = 13.000      CL =  0.8010
+      Cm = -0.0951     CD =  0.17834   =>   CDf =  0.01089    CDp =  0.16745
+
+ Side 1  free  transition at x/c =  0.5386   61
+ Side 2 forced transition at x/c =  1.0000   71
+
+   5   rms: 0.2341E-01   max: -.9692E-01   D at   62  1
+       a = 13.000      CL =  0.8188
+      Cm = -0.0960     CD =  0.16609   =>   CDf =  0.01031    CDp =  0.15578
+
+ Side 1  free  transition at x/c =  0.5369   62
+ Side 2 forced transition at x/c =  1.0000   70
+
+   6   rms: 0.3129E-02   max: -.4245E-01   D at   62  1
+       a = 13.000      CL =  0.8190
+      Cm = -0.0962     CD =  0.16910   =>   CDf =  0.01069    CDp =  0.15840
+
+ Side 1  free  transition at x/c =  0.5373   62
+ Side 2 forced transition at x/c =  1.0000   70
+
+   7   rms: 0.1433E-02   max: -.1927E-01   D at    4  1
+       a = 13.000      CL =  0.8190
+      Cm = -0.0962     CD =  0.16904   =>   CDf =  0.01068    CDp =  0.15836
+
+ Side 1  free  transition at x/c =  0.5373   62
+ Side 2 forced transition at x/c =  1.0000   70
+
+   8   rms: 0.1910E-04   max: 0.1273E-03   D at   89  2
+       a = 13.000      CL =  0.8190
+      Cm = -0.0962     CD =  0.16902   =>   CDf =  0.01068    CDp =  0.15834
+ plradd ia,ip,cpol           27           0  5.02317166E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5373   62
+ Side 2 forced transition at x/c =  1.0000   70
+ idif Ue xi dudx           1  0.10840573      2.85792351E-03   37.931641    
+ Uenew xinew           2  1.75898173E-03  4.63724136E-05
+
+   1   rms: 0.8641E-01   max: 0.1095E+01   T at   62  1   RLX: 0.375
+       a = 13.500      CL =  0.8027
+      Cm = -0.0957     CD =  0.16973   =>   CDf =  0.01115    CDp =  0.15858
+
+ Side 1  free  transition at x/c =  0.5240   61
+ Side 2 forced transition at x/c =  1.0000   71
+
+   2   rms: 0.3876E+00   max: 0.5096E+01   T at    2  2   RLX: 0.265
+       a = 13.500      CL =  0.8414
+      Cm = -0.0979     CD =  0.18178   =>   CDf =  0.01027    CDp =  0.17151
+
+ Side 1  free  transition at x/c =  0.5171   61
+ Side 2 forced transition at x/c =  1.0000   70
+
+   3   rms: 0.4695E-01   max: 0.4013E+00   T at   61  1
+       a = 13.500      CL =  0.8189
+      Cm = -0.0969     CD =  0.17919   =>   CDf =  0.01054    CDp =  0.16865
+
+ Side 1  free  transition at x/c =  0.5045   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   4   rms: 0.2950E-01   max: -.2154E+00   D at   61  1
+       a = 13.500      CL =  0.8301
+      Cm = -0.0965     CD =  0.17099   =>   CDf =  0.01059    CDp =  0.16040
+
+ Side 1  free  transition at x/c =  0.5058   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   5   rms: 0.9248E-02   max: 0.4868E-01   T at   60  1
+       a = 13.500      CL =  0.8362
+      Cm = -0.0973     CD =  0.17646   =>   CDf =  0.01055    CDp =  0.16591
+
+ Side 1  free  transition at x/c =  0.5048   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   6   rms: 0.4637E-03   max: -.8702E-02   D at   60  1
+       a = 13.500      CL =  0.8361
+      Cm = -0.0973     CD =  0.17662   =>   CDf =  0.01051    CDp =  0.16610
+
+ Side 1  free  transition at x/c =  0.5050   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   7   rms: 0.7505E-04   max: 0.5646E-03   T at   60  1
+       a = 13.500      CL =  0.8361
+      Cm = -0.0973     CD =  0.17664   =>   CDf =  0.01052    CDp =  0.16612
+ plradd ia,ip,cpol           28           0  5.02317166E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5050   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   1   rms: 0.8072E-01   max: 0.9620E+00   T at   60  1   RLX: 0.365
+       a = 14.000      CL =  0.8220
+      Cm = -0.0973     CD =  0.17757   =>   CDf =  0.01052    CDp =  0.16705
+
+ Side 1  free  transition at x/c =  0.4935   60
+ Side 2 forced transition at x/c =  1.0000   70
+
+   2   rms: 0.1314E+00   max: 0.1767E+01   T at   60  1   RLX: 0.849
+       a = 14.000      CL =  0.8799
+      Cm = -0.0986     CD =  0.18508   =>   CDf =  0.01054    CDp =  0.17453
+
+ Side 1  free  transition at x/c =  0.4775   59
+ Side 2 forced transition at x/c =  1.0000   70
+
+   3   rms: 0.6406E-01   max: 0.4453E+00   D at   60  1
+       a = 14.000      CL =  0.8461
+      Cm = -0.0985     CD =  0.19301   =>   CDf =  0.01025    CDp =  0.18276
+
+ Side 1  free  transition at x/c =  0.4751   59
+ Side 2 forced transition at x/c =  1.0000   70
+
+   4   rms: 0.1565E-01   max: 0.1165E+00   T at   59  1
+       a = 14.000      CL =  0.8583
+      Cm = -0.0985     CD =  0.18379   =>   CDf =  0.01037    CDp =  0.17342
+
+ Side 1  free  transition at x/c =  0.4740   58
+ Side 2 forced transition at x/c =  1.0000   70
+
+   5   rms: 0.3489E-02   max: -.1708E-01   D at   90  2
+       a = 14.000      CL =  0.8602
+      Cm = -0.0988     CD =  0.18533   =>   CDf =  0.01035    CDp =  0.17498
+
+ Side 1  free  transition at x/c =  0.4739   58
+ Side 2 forced transition at x/c =  1.0000   70
+
+   6   rms: 0.2605E-03   max: -.2805E-02   D at   91  2
+       a = 14.000      CL =  0.8602
+      Cm = -0.0988     CD =  0.18575   =>   CDf =  0.01034    CDp =  0.17541
+
+ Side 1  free  transition at x/c =  0.4739   58
+ Side 2 forced transition at x/c =  1.0000   70
+
+   7   rms: 0.1282E-04   max: 0.9095E-04   D at   89  2
+       a = 14.000      CL =  0.8602
+      Cm = -0.0988     CD =  0.18574   =>   CDf =  0.01034    CDp =  0.17540
+ plradd ia,ip,cpol           29           0  5.02317166E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.4739   58
+ Side 2 forced transition at x/c =  1.0000   70
+
+   1   rms: 0.6985E-01   max: 0.5319E+00   T at   58  1   RLX: 0.358
+       a = 14.500      CL =  0.8478
+      Cm = -0.0993     CD =  0.18695   =>   CDf =  0.01035    CDp =  0.17661
+
+ Side 1  free  transition at x/c =  0.4669   58
+ Side 2 forced transition at x/c =  1.0000   70
+
+   2   rms: 0.4122E-01   max: 0.8543E+00   T at   58  1
+       a = 14.500      CL =  0.8523
+      Cm = -0.0999     CD =  0.18841   =>   CDf =  0.01036    CDp =  0.17804
+
+ Side 1  free  transition at x/c =  0.4519   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   3   rms: 0.2214E-01   max: -.2217E+00   D at   57  1
+       a = 14.500      CL =  0.8583
+      Cm = -0.0997     CD =  0.18545   =>   CDf =  0.01032    CDp =  0.17512
+
+ Side 1  free  transition at x/c =  0.4541   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   4   rms: 0.4173E-02   max: 0.3734E-01   T at   57  1
+       a = 14.500      CL =  0.8603
+      Cm = -0.1003     CD =  0.19052   =>   CDf =  0.01030    CDp =  0.18023
+
+ Side 1  free  transition at x/c =  0.4534   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   5   rms: 0.3626E-03   max: -.3176E-02   T at   57  1
+       a = 14.500      CL =  0.8601
+      Cm = -0.1002     CD =  0.19020   =>   CDf =  0.01028    CDp =  0.17992
+
+ Side 1  free  transition at x/c =  0.4535   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   6   rms: 0.4814E-04   max: 0.3580E-03   T at   57  1
+       a = 14.500      CL =  0.8602
+      Cm = -0.1002     CD =  0.19021   =>   CDf =  0.01028    CDp =  0.17993
+ plradd ia,ip,cpol           30           0  3.59716918E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.4534   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   1   rms: 0.6788E-01   max: 0.1325E+01   T at   57  1   RLX: 0.349
+       a = 15.000      CL =  0.8567
+      Cm = -0.1009     CD =  0.19229   =>   CDf =  0.01028    CDp =  0.18201
+
+ Side 1  free  transition at x/c =  0.4428   57
+ Side 2 forced transition at x/c =  1.0000   70
+
+   2   rms: 0.2194E+00   max: 0.2093E+01   T at   57  1   RLX: 0.717
+       a = 15.000      CL =  0.9372
+      Cm = -0.1016     CD =  0.20969   =>   CDf =  0.00981    CDp =  0.19988
+
+ Side 1  free  transition at x/c =  0.4330   57
+ Side 2 forced transition at x/c =  1.0000   69
+ idif Ue xi dudx           1  0.11962307      3.68595123E-03   32.453785    
+ Uenew xinew           2  2.07328591E-02  6.38842583E-04
+
+   3   rms: 0.1571E+00   max: 0.8365E+00   D at   58  1
+       a = 15.000      CL =  0.8286
+      Cm = -0.1010     CD =  0.22446   =>   CDf =  0.01030    CDp =  0.21416
+
+ Side 1  free  transition at x/c =  0.4346   56
+ Side 2 forced transition at x/c =  1.0000   70
+
+   4   rms: 0.4282E-01   max: 0.2843E+00   T at   56  1
+       a = 15.000      CL =  0.8742
+      Cm = -0.1022     CD =  0.19632   =>   CDf =  0.00986    CDp =  0.18646
+
+ Side 1  free  transition at x/c =  0.4292   57
+ Side 2 forced transition at x/c =  1.0000   69
+
+   5   rms: 0.8421E-02   max: 0.5682E-01   T at    2  1
+       a = 15.000      CL =  0.8777
+      Cm = -0.1019     CD =  0.19597   =>   CDf =  0.01016    CDp =  0.18581
+
+ Side 1  free  transition at x/c =  0.4288   57
+ Side 2 forced transition at x/c =  1.0000   69
+
+   6   rms: 0.2411E-02   max: -.1437E-01   D at    4  1
+       a = 15.000      CL =  0.8792
+      Cm = -0.1020     CD =  0.19789   =>   CDf =  0.01014    CDp =  0.18775
+
+ Side 1  free  transition at x/c =  0.4286   57
+ Side 2 forced transition at x/c =  1.0000   69
+
+   7   rms: 0.7017E-04   max: -.2843E-03   T at   57  1
+       a = 15.000      CL =  0.8792
+      Cm = -0.1020     CD =  0.19795   =>   CDf =  0.01013    CDp =  0.18782
+ plradd ia,ip,cpol           31           0  3.59716918E-03
+
+ Point added to stored polar  1
+ Point written to save file  NACA4412_Re30000_pos.tmp                        
+ Dump file unspecified or not available
+
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  

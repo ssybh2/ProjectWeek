@@ -1,0 +1,7 @@
+NO CANDIDATE PASSES BOTH SCREENS
+Polar: SD7037 (XFOIL_UNVALIDATED)
+Duct ratio: 1.25 (assumed)
+Voltage: 11.10 V (assumed loaded bus)
+Hover: 9.808/9.807 N, 8745 rpm, 145.90 W, 13.14 A bus, 13.27 A motor eq, duty 0.951, model valid=1
+Peak: 12.261/12.258 N, 9760 rpm, 203.03 W, 18.29 A bus, 16.29 A motor eq, duty 1.078, model valid=1
+No thermal or structural verification. Geometry is for CAD study ONLY, not fabrication or flight.

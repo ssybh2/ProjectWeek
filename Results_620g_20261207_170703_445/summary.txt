@@ -1,0 +1,13 @@
+ROBUST NUMERICAL SCREEN PASS ONLY
+Candidate 122: SD7037, 2 blades
+Evaluated 163, refined 5 at 64, 3 at 128 sections
+Nominal combined mass 1.479 kg; low-voltage combined mass 1.479 kg at 10.50 V
+Nominal continuous/short sampled thrust 7.253 / 10.224 N
+Design mass 0.620 kg, 120 s mission; target per duct 3.0401 N, peak 3.8001 N
+Nominal hover power 29.138 W at 5207 RPM; near-target continuous hover found 1
+Low voltage hover 29.138 W per motor at 5207 RPM, 2.775 A bus per motor
+120 s battery consumption 200.9 mAh at 10.50 V, 1760.0 mAh usable, total auxiliary 5.0 W (assumed)
+Mission capacity estimate assumes fixed loaded voltage; not thermal or discharge validation.
+64/128 envelope difference <3% for all four thrust metrics: 1
+Zero envelope thrust means no valid positive sample; not physical zero thrust. NaN hover means no validated near-target continuous operating point was found.
+Stochastic finite search; no global guarantee. Sample maxima are not certified limits. kD 1.25 and 10.0 A continuous threshold unvalidated. No thermal or structural validation.
