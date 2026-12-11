@@ -51,6 +51,9 @@ result=sortrows(result,{'Blades','Strategy'});
 writetable(result,fullfile(out,'comparison.csv'));
 disp(result);
 try
+ compareControls(p,out);
+catch e, warning('Fixed-geometry controls: %s',e.message); end
+try
  f=figure('Color','w','Name','V6 matched-thrust power');
  val=NaN(3,2); for j=1:height(result), if result.RobustPass(j)&&result.MeshOK(j), val(result.Blades(j)-1,1+strcmp(result.Strategy{j},'multi'))=result.LowHover_W(j);end,end
  bar(2:4,val); xlabel('Blade count'); ylabel('10.5 V hover input power [W]'); legend('Single','Multi'); grid on; saveas(f,fullfile(out,'comparison_power.png'));
@@ -111,7 +114,7 @@ tab.RobustPass=tab.NominalPass & tab.LowVoltagePass;
 tab=sortrows(tab,{'RobustPass','NominalPass','Score'},{'descend','descend','ascend'});
 writetable(tab,fullfile(out,'candidate_rankings.csv'));
 writetable(tab(tab.Pareto,:),fullfile(out,'pareto_front.csv'));
-save(fullfile(out,'search_state.mat'),'G','F','M','p','stage');
+save(fullfile(out,'search_state.mat'),'G','F','M','p','stage','pol');
 % Re-evaluate finalists on dense RPM grids and 64 sections. No interpolation
 % across invalid samples. Coarse search passes are never final passes.
 ids=unique([tab.ID(1:min(nFinal,height(tab)));tab.ID(find(tab.Pareto, min(nFinal,sum(tab.Pareto))))],'stable');
@@ -156,7 +159,7 @@ writetable(array2table(dm,'VariableNames',[{'DuctRatio'},names]),fullfile(out,'d
 r=linspace(p.rh,p.R,20); [c,b]=geometry(p,g,r); [kc,kb]=geometry(p,g,p.kn);
 writetable(table(r(:)*1000,c(:)*1000,b(:),'VariableNames',{'Radius_mm','Chord_mm','BladeAngle_deg'}),fullfile(out,'blade_geometry.csv'));
 writetable(table(p.kn(:)*1000,kc(:)*1000,kb(:),'VariableNames',{'Radius_mm','Chord_mm','BladeAngle_deg'}),fullfile(out,'control_points.csv'));
-[envelopeMM,cadOK]=exportCAD(dataRoot,polarFolder,out,foil,r,c,b,g.B);
+[envelopeMM,cadOK]=exportCAD(dataRoot,polarFolder,out,foil,p,g);
 coverage={}; for f=1:numel(base), for j=1:numel(base(f).Re)
  d=base(f).d{j}; coverage(end+1,:)={base(f).name,base(f).Re(j),size(d,1),min(d(:,1)),max(d(:,1)),max(diff(d(:,1)))}; %#ok<AGROW>
 end,end
@@ -386,13 +389,11 @@ x=d(:,1); ac=max(x(1),min(x(end),a)); cl=interp1(x,d(:,2),ac,'linear');cd=max(1e
 left=interp1(x,x,ac,'previous');right=interp1(x,x,ac,'next');
 ok=a>=x(1)&a<=x(end)&right-left<=1.0001;
 end
-function [diam,success]=exportCAD(root,polarFolder,out,pol,r,c,b,B)
+function [diam,success]=exportCAD(root,polarFolder,out,pol,p,g)
 diam=NaN; success=false;
 try
- r=linspace(r(1),r(end),81); % dense sampled geometry, not a solid CAD certificate
- geom=readtable(fullfile(out,'blade_geometry.csv'));
- c=interp1(geom.Radius_mm/1000,geom.Chord_mm/1000,r,'pchip');
- b=interp1(geom.Radius_mm/1000,geom.BladeAngle_deg,r,'pchip');
+ r=linspace(p.rh,p.R,81); % dense sampled geometry, not a solid CAD certificate
+ [c,b]=geometry(p,g,r); B=g.B;
  x=(1-cos(linspace(0,pi,101)'))/2;
  profiles=cell(1,3);
  for j=1:3
@@ -400,10 +401,11 @@ try
   profiles{j}=sectionCoordinates(root,polarFolder,name,x);
  end
  weights=profileWeights(pol,r);
- folder=fullfile(out,'CAD_Sections'); mkdir(folder);
+ folder=fullfile(out,'CAD_Sections'); mkdir(folder); normalized=fullfile(out,'Blended_Airfoils'); mkdir(normalized);
  X=[];Y=[];Z=[];
  for i=1:numel(r)
   xy=weights(i,1)*profiles{1}+weights(i,2)*profiles{2}+weights(i,3)*profiles{3};
+  fid=fopen(fullfile(normalized,sprintf('section_%03d.dat',i)),'w'); assert(fid>=0); fprintf(fid,'V6 section %03d\n',i); fprintf(fid,'%.9f %.9f\n',xy'); fclose(fid);
   y=(xy(:,1)-.25)*c(i); z=xy(:,2)*c(i);
   X(:,i)=repmat(r(i)*1000,size(y)); Y(:,i)=1000*(y*cosd(b(i))-z*sind(b(i))); Z(:,i)=1000*(y*sind(b(i))+z*cosd(b(i)));
   writetable(table(X(:,i),Y(:,i),Z(:,i),'VariableNames',{'Radial_X_mm','Tangential_Y_mm','Axial_Z_mm'}),fullfile(folder,sprintf('section_%03d.csv',i)));
@@ -446,4 +448,22 @@ function y=surfaceInterp(a,x)
 [x0,ix]=unique(a(:,1)); y0=a(ix,2);
 assert(min(x0)<.025&&max(x0)>.975,'Incomplete chord coordinates');
 y=interp1(x0,y0,max(min(x0),min(max(x0),x)),'pchip');
+end
+
+function compareControls(p,out)
+% Use the best refined two-blade single-airfoil reference at this exact mass/D.
+base=fullfile(out,'B2_single'); q=load(fullfile(base,'search_state.mat'),'G','F','pol');
+t=readtable(fullfile(base,'finalists_128.csv')); id=t.ID(1);
+ref=q.G{id}; foil=q.pol(q.F(id)); rpm=linspace(2000,max(p.volts)*p.KV,241);
+rows={};
+for mode={'same_chord','equal_solidity'}
+ for B=2:4
+  g=ref;g.B=B;
+  if strcmp(mode{1},'equal_solidity'), scale=2/B;g.s=g.s*scale;g.delta(1:6)=g.delta(1:6)*scale;end
+  ok=geomOK(p,g); m=NaN(1,17); if ok,[m,~]=evaluate(p,g,foil,rpm,128,p.kD);end
+  pass=ok&&m(8)>0&&m(15)>0&&m(10)>=p.mass&&m(11)>=p.mass;
+  rows(end+1,:)={mode{1},B,foil.name,ok,pass,m(12),m(14),m(3),m(4),m(16)};
+ end
+end
+writetable(cell2table(rows,'VariableNames',{'Control','Blades','Airfoil','GeometryOK','RobustPass','LowHover_W','LowHoverRPM','LowCont_N','LowShort_N','MissionUsed_mAh'}),fullfile(out,'blade_count_controls.csv'));
 end
