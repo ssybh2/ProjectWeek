@@ -329,7 +329,14 @@ t=table(z.rpm,z.T,z.Tr,z.Q,z.Pe,z.Im,z.Pe/p.V,z.Vm/p.V,z.valid,co,sh,z.ReBad,z.P
 writetable(t,file);
 end
 function pol=loadPolars(folder)
-pol=struct('name',{},'Re',{},'d',{}); files=dir(fullfile(folder,'*_Re*.txt')); names={}; for i=1:numel(files), tok=regexp(files(i).name,'^(.*)_Re\d+\.txt
+pol=struct('name',{},'Re',{},'d',{});
+files=dir(fullfile(folder,'*_Re*.txt'));
+names={};
+for i=1:numel(files)
+ tok=regexp(files(i).name,'^(.*)_Re\d+\.txt$','tokens','once');
+ if ~isempty(tok), names{end+1}=tok{1}; end
+end
+names=unique(names,'stable');
 for i=1:numel(names)
  re=[]; d={}; files=dir(fullfile(folder,[names{i} '_Re*.txt']));
  for j=1:numel(files)
@@ -367,7 +374,8 @@ w=profileWeights(pol,r); cl=zeros(size(a)); cd=cl; ok=true(size(a));
 for id=unique(pol.ids)
  v=sum(w(:,pol.ids==id),2); m=reshape(v>1e-10,size(a));
  if ~any(m(:)),continue;end
- [l,d,o]=polarEval(pol.library(id),a(m),re(m));
+ aa=a(m); rr=re(m);
+ [l,d,o]=polarEval(pol.library(id),aa(:),rr(:));
  lv=cl(m); dv=cd(m); ov=ok(m); vv=v(m(:)); cl(m)=lv(:)+vv.*l(:); cd(m)=dv(:)+vv.*d(:); ok(m)=ov(:)&o(:);
 end
 end
