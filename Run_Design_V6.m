@@ -61,10 +61,10 @@ catch e, warning('Comparison plot: %s',e.message); end
 fprintf('V6 results: %s\n',out);
 end
 
-function row=runGroup(p,base,plans,B,tag,mode,out,dataRoot,polarFolder)
+function row=runGroup(p,polarLibrary,plans,B,tag,mode,out,dataRoot,polarFolder)
 rng(2004,'twister');
-np=size(plans,1); pol=repmat(makeProfile(base,plans(1,:),p),np,1);
-for j=1:np, pol(j)=makeProfile(base,plans(j,:),p); end
+np=size(plans,1); pol=repmat(makeProfile(polarLibrary,plans(1,:),p),np,1);
+for j=1:np, pol(j)=makeProfile(polarLibrary,plans(j,:),p); end
 fprintf('B%d %s: %d profile trials per template\n',B,tag,np);
 if strcmpi(mode,'quick'), nGen=1; nChild=8; nFinal=4; nRPM=60; nt=2;
 else, nGen=4; nChild=24; nFinal=12; nRPM=90; nt=6; end
@@ -90,7 +90,7 @@ for gen=1:nGen
    % Blend actual control-point geometry even if underlying templates differ.
    [ca,ba]=geometry(p,g,p.kn); [cb,bb]=geometry(p,b,p.kn);
    w=rand; c=w*ca+(1-w)*cb; t=w*ba+(1-w)*bb;
-   base=g; base.delta=zeros(1,12); [c0,t0]=geometry(p,base,p.kn);
+   geomBase=g; geomBase.delta=zeros(1,12); [c0,t0]=geometry(p,geomBase,p.kn);
    g.delta=[1000*(c-c0),t-t0];
   end
   scale=1.4/(1+.45*(gen-1));
@@ -160,8 +160,8 @@ r=linspace(p.rh,p.R,20); [c,b]=geometry(p,g,r); [kc,kb]=geometry(p,g,p.kn);
 writetable(table(r(:)*1000,c(:)*1000,b(:),'VariableNames',{'Radius_mm','Chord_mm','BladeAngle_deg'}),fullfile(out,'blade_geometry.csv'));
 writetable(table(p.kn(:)*1000,kc(:)*1000,kb(:),'VariableNames',{'Radius_mm','Chord_mm','BladeAngle_deg'}),fullfile(out,'control_points.csv'));
 [envelopeMM,cadOK]=exportCAD(dataRoot,polarFolder,out,foil,p,g);
-coverage={}; for f=1:numel(base), for j=1:numel(base(f).Re)
- d=base(f).d{j}; coverage(end+1,:)={base(f).name,base(f).Re(j),size(d,1),min(d(:,1)),max(d(:,1)),max(diff(d(:,1)))}; %#ok<AGROW>
+coverage={}; for f=1:numel(polarLibrary), for j=1:numel(polarLibrary(f).Re)
+ d=polarLibrary(f).d{j}; coverage(end+1,:)={polarLibrary(f).name,polarLibrary(f).Re(j),size(d,1),min(d(:,1)),max(d(:,1)),max(diff(d(:,1)))}; %#ok<AGROW>
 end,end
 writetable(cell2table(coverage,'VariableNames',{'Airfoil','Re','Rows','AlphaMin','AlphaMax','MaxAlphaGap'}),fullfile(out,'polar_coverage.csv'));
 status='NO VERIFIED NUMERICAL PASS AMONG REFINED CANDIDATES';
