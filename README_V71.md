@@ -33,3 +33,7 @@ The preparation wrapper calls the inherited XFOIL script, stores its data in a n
 Results_V71_<timestamp>/comparison.csv, blade_count_controls.csv and B4_single/B2_single/B3_single folders. Use RobustPass + MeshOK + SampledEnvelopePass for numerical screening, not a physical certification. Check hover_sections.csv if valid, near_hover_sections_* if not. CAD still requires hub, connection strength, balance, clearance and structural validation.
 
 Implementation is source-checked, not executed in MATLAB or XFOIL by the authoring assistant. No simulation results have been committed.
+
+## Recorded full-run results (2026-12-11)
+
+See [V7.1 full-run archive](Results_Archive/V71_Full_20261211/README.md) for selected comparison data, Candidate 143 source geometry and performance map, and outstanding verification work. The two-blade SD7037 candidate is the current minimum-power numerical result (44.110 W/motor). The previous hub STL is not a validated manufacturing design and is not included.
